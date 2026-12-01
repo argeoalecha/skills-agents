@@ -17,7 +17,7 @@ user-invocable: true
 
 Generates a self-paced, non-linear, interactive HTML learning guide for any subject. Output matches the style and interactivity of the hayah-ai Data Analyst Learning Guide: sidebar navigation, progress tracking, mobile-responsive, scrollspy, code blocks with language labels.
 
-**Built into the shell automatically (no authoring needed):** progress persists across reloads via `localStorage` (namespaced per guide); Placement Quiz sections get a live "Your score: X / N" badge; checklist items are wrapped in a full-line clickable `<label>` meeting WCAG 2.2's 24×24px target-size minimum (SC 2.5.8), not just the small checkbox glyph; a skip-to-content link for keyboard/screen-reader users (WCAG 2.4.1); a sidebar module search/filter box; and a print stylesheet for offline/PDF study copies.
+**Built into the shell automatically (no authoring needed):** progress persists across reloads via `localStorage` (namespaced per guide); Placement Quiz sections get a live "Your score: X / N" badge; checklist items are wrapped in a full-line clickable `<label>` meeting WCAG 2.2's 24×24px target-size minimum (SC 2.5.8), not just the small checkbox glyph; a skip-to-content link for keyboard/screen-reader users (WCAG 2.4.1); a full-text sidebar search (indexes the whole guide body; grouped snippet results, in-page highlights, Enter/Shift+Enter to step through hits, `"exact phrase"` quoting, `/` or Ctrl/Cmd+K to focus, Esc to clear, and the nav narrows to sections with hits — it reads headings, p, li, tr, dt/dd and pre inside `.content`, so no authoring markup is needed); and a print stylesheet for offline/PDF study copies.
 
 **Shell template:** `~/.claude/skills/learning-guide/assets/guide_shell.html`
 **Output location:** `/Volumes/1TB_SSD/projects-mvp-ext/learning-guides/<subject-slug>/<subject-slug>_learning_guide.html`
@@ -573,6 +573,7 @@ grep -c 'href="\.\./datasets/' <file>   # must return >= 1
 # but worth a cheap sanity check that the cp + injection process didn't clobber the shell)
 grep -c 'class="skip-link"' <file>   # must return 1
 grep -c 'id="navSearch"'    <file>   # must return 1
+grep -c 'id="searchResults"' <file>  # must return 1 (full-text search panel)
 grep -c 'lg-progress:'      <file>   # must return 1 (localStorage persistence key)
 
 # Currency footer present (Phase 3.5 ran, or its absence is disclosed)

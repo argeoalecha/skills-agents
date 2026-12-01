@@ -613,7 +613,7 @@ dl.glossary .avoid strong{color:var(--coral);font-weight:600}
       if(text) blocks.push({el:el, text:text, lower:text.toLowerCase(), section:section});
     });
 
-    var hits = [], cur = -1, timer = null;
+    var hits = [], cur = -1, timer = null, lastQuery = "";
     function escHtml(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
     function escRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
     function sectionLabel(sec){ return sec && navById[sec.id] ? navById[sec.id].textContent : "Introduction"; }
@@ -691,6 +691,7 @@ dl.glossary .avoid strong{color:var(--coral);font-weight:600}
     var lastSectionCount = 0;
     function run(){
       var raw = navSearch.value.trim();
+      lastQuery = raw;
       clearMarks();
       hits = []; cur = -1;
       searchRow.classList.toggle("has-query", !!raw);
@@ -765,6 +766,12 @@ dl.glossary .avoid strong{color:var(--coral);font-weight:600}
       if(closeMobile && window.innerWidth <= 1000) closeNav();
     }
 
+    function step(dir, closeMobile){
+      clearTimeout(timer);
+      if(navSearch.value.trim() !== lastQuery) run();
+      go(cur < 0 ? (dir > 0 ? 0 : -1) : cur + dir, closeMobile);
+    }
+
     navSearch.addEventListener("input", function(){
       clearTimeout(timer);
       timer = setTimeout(run, 140);
@@ -772,9 +779,7 @@ dl.glossary .avoid strong{color:var(--coral);font-weight:600}
     navSearch.addEventListener("keydown", function(e){
       if(e.key === "Enter"){
         e.preventDefault();
-        clearTimeout(timer);
-        if(!hits.length && navSearch.value.trim().length >= 2) run();
-        go(e.shiftKey ? cur - 1 : cur + 1, true);
+        step(e.shiftKey ? -1 : 1, true);
       } else if(e.key === "Escape"){
         navSearch.value = "";
         run();
@@ -786,8 +791,8 @@ dl.glossary .avoid strong{color:var(--coral);font-weight:600}
       var b = +item.getAttribute("data-b");
       for(var k = 0; k < hits.length; k++){ if(hits[k].b === b){ go(k, true); break; } }
     });
-    document.getElementById("searchNext").addEventListener("click", function(){ go(cur + 1, false); });
-    document.getElementById("searchPrev").addEventListener("click", function(){ go(cur - 1, false); });
+    document.getElementById("searchNext").addEventListener("click", function(){ step(1, false); });
+    document.getElementById("searchPrev").addEventListener("click", function(){ step(-1, false); });
     document.getElementById("searchClear").addEventListener("click", function(){
       navSearch.value = "";
       run();

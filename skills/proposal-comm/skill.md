@@ -86,6 +86,8 @@ Row counts below are **fixed** — templates were tuned for A4 layout. Do not as
 | Pain points table — **3 rows** | `[CS_AREA_{1..3}]` · `[CS_METHOD_{1..3}]` · `[CS_IMPACT_{1..3}]` · `[CS_PRIORITY_{1..3}]` (High/Medium/Low) |
 | Footnote — italicised competitive-risk sentence | `[CURRENT_STATE_FOOTNOTE]` |
 
+If a `/risk-management` register exists for the client, take the pain-point rows and priorities from its top risks (High/Critical → High).
+
 ### Section 3 — Proposed Solution
 
 | Element | Placeholders |
@@ -234,3 +236,7 @@ Per generation rule 4, when the client signatory is actually known: replace thes
 - The tech proposal's companion-ref block must reference this commercial doc's title, number, and POC total
 - Both documents share the same product name, client name, date, and valid-until date
 - The tier summary in the tech proposal's Section 8 must match the pricing in this commercial doc's Section 5 exactly
+
+## Risk-review and OTA risk-service proposals
+
+When pricing a standalone risk review or OTA risk scope, apply the contracting guardrails in `/risk-management` (`references/ota.md`, section 3): risk is explicit scope with its own deliverables and fee line; the owner accepts, mitigates or transfers risk and the consultant is not liable for risks the owner accepted; legal, insurance and financial opinions go in Excluded items; quantitative outputs (P50/P80) are decision support, not guarantees.

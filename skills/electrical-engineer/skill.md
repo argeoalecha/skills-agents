@@ -27,6 +27,7 @@ rules — do not restate or override them here.
 | Field-data ingestion pipeline for a monitoring platform (protocol gateways, topic contract, time-series storage, alarm engine) | `elektra-scada-retrofit` |
 | Mimic / digital-twin dashboard of the power system | `digital-twin-agent` |
 | Final cross-check before client delivery | `/ee-audit` |
+| Project/technical risk register, HAZID/JSA, OTA review, or scoping OTA risk services | `/risk-management` |
 | Pricing and commercial packaging of the engagement | `/proposal-tech` + `/proposal-comm` |
 
 The dependency order below is **already solved** for this pipeline. Do not run
@@ -113,6 +114,8 @@ build is a normal web project:
 - Procedures, field forms and execution plans → `/ee-procedure` (house-style .docx from a
   build script, with its own validator).
 - Instrument comparison tables, BOQ, load lists → `document-skills:xlsx`.
+- Risk registers (with controls, owners, KRIs) → `/risk-management`; it hands fault-level
+  and arc-flash questions back to `/ee-short-circuit` and `/ee-arc-flash-calc`.
 - Proposals → `/proposal-tech` and `/proposal-comm` (Philippines variant).
 
 ## Worked example

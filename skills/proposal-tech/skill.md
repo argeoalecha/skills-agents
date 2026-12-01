@@ -92,6 +92,8 @@ Row counts below are **fixed** — templates were tuned for A4 layout. Do not as
 | Callout heading | `[CALLOUT_HEADING]` |
 | Callout body — 1–2 sentences | `[CALLOUT_TEXT]` |
 
+If a `/risk-management` register exists for the client, draw the current-state bullets and callout from its top risks rather than inventing pain points.
+
 ### Section 3 — Solution Architecture
 
 | Element | Placeholders |
@@ -216,3 +218,7 @@ The two documents form a set. Key coordination points:
 - Section 8 (companion-ref block) in the tech must match the commercial title, serial number, and POC investment exactly
 - The `doc-meta` block in each doc cross-references the other's serial number
 - Both documents share the same product name, client name, date, and valid-until date
+
+## Risk-review and OTA risk-service proposals
+
+For a standalone independent risk review (gate milestones: FID, contract award, pre-commissioning) or an OTA risk-service scope, take the service definitions, deliverables and core-vs-advisory boundary from `/risk-management` (`references/ota.md`, section 3) before filling Sections 3–7.

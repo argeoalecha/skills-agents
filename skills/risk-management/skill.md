@@ -84,6 +84,19 @@ Risk register table (one per domain if multiple):
 
 Also include: assumptions, risks not assessed (out of scope), open questions, and a short "Decisions needed" list. If the user will keep or share the register, offer it as a spreadsheet (xlsx) for tracking; the summary stays in the reply.
 
+### Register file location and naming
+
+Every saved register goes in its own project folder under `~/projects-mvp/risk-registers/`:
+
+```
+~/projects-mvp/risk-registers/<slug>/<slug>-risk-review.xlsx
+```
+
+- `<slug>` is a short kebab-case name for the object assessed (e.g. `independent-gate`, `batangas-solar-bess`, `mall-switchgear-retrofit`). Confirm it with the user if the object's name is not obvious.
+- One folder per assessed object. Keep related outputs (proposals, JSA forms, Monte Carlo inputs) in the same folder, prefixed with the same slug.
+- Updating an existing register: edit the file in place; do not create a dated copy unless the user asks for a snapshot (`<slug>-risk-review-YYYY-MM-DD.xlsx`).
+- `~/projects-mvp` holds confidential client data: never commit or push it.
+
 Quantitative analysis (Monte Carlo on cost/schedule, P50/P80 contingency) only with real input ranges from the user; document every input and assumption and present results as decision support, not guarantees.
 
 ## Guardrails

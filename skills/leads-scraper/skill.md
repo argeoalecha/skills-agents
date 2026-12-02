@@ -67,7 +67,8 @@ Every lead — regardless of platform — gets a **quality score (0–6)** and a
 
 | Signal | Points |
 |---|---|
-| `email` found | +2 |
+| `email` found on the site (`email_source = found`) | +2 |
+| `email` guessed as `info@{domain}` (`email_source = guessed`, Maps only) | +1 |
 | `phone` found | +1 |
 | `website` found | +1 |
 | `rating ≥ 4.0` (Maps only) | +1 |
@@ -77,7 +78,7 @@ Every lead — regardless of platform — gets a **quality score (0–6)** and a
 
 Max score: Maps 6, **Facebook 5**, Instagram 6. Social links on Maps appear in `completeness` as missing but earn no points.
 
-**Guessed emails:** with `--enrich`, a Maps record with a website but no email found on the site gets `info@{domain}`. That guess earns the full +2 email points. The exports don't mark guesses. In reports, label any email equal to `info@{website domain}` as "possibly guessed — verify before sending".
+**Guessed emails:** with `--enrich`, a Maps record with its own website but no email found on the site gets `info@{domain}` and `email_source = guessed`. A guess earns +1 instead of +2, so it can't lift a lead into Tier A on its own, and `completeness` lists "verified email" as missing. The runner prints "(guessed - verify before sending)" next to it, and the XLSX has an "Email Source" column. In reports, always carry that label through. Exports from before the `email_source` field existed have no marker: label any email equal to `info@{website domain}` in them as "possibly guessed".
 
 **Tiers:**
 - **A (5–6 pts; FB: 5)** — contact this week; strong signals, likely reachable
@@ -88,7 +89,8 @@ Max score: Maps 6, **Facebook 5**, Instagram 6. Social links on Maps appear in `
 
 **Google Maps (`--enrich`):**
 `name · address · phone · rating · reviews · category · website`
-→ enriched: `email` (crawled from homepage + up to 4 contact/about pages, fallback to `info@domain`) · `social_media` (dict of up to 10 platforms found on the site: facebook, instagram, twitter, linkedin, tiktok, youtube, whatsapp, viber, telegram, github)
+→ enriched: `email` + `email_source` (`found` when crawled from homepage + up to 4 contact/about pages; `guessed` for the `info@domain` fallback) · `social_media` (dict of up to 10 platforms found on the site: facebook, instagram, twitter, linkedin, tiktok, youtube, whatsapp, viber, telegram, github)
+→ When the listed "website" is itself a platform URL (Facebook, Instagram, Twitter, TikTok, YouTube, LinkedIn, or a hosted builder like WordPress/Wix), it is not crawled and no email is guessed. A social-platform URL is stored under that platform in `social_media` instead.
 → computed: `quality_score · completeness` (e.g. `4/6 — missing: social links`)
 
 **Facebook:**
@@ -126,7 +128,25 @@ Show the run plan as a table (segment id · search · location · flags), then t
 
 ## Step P3: Run sequentially
 
-Run one Maps command at a time, never in parallel, waiting about 60 seconds between runs. After each run, record `{segment_id}={json path from the "Files:" line}`. If a run reports "Google Maps blocked", stop the batch, report what finished, and offer to resume the rest later. Runs that return no results are fine; note them and move on.
+Run the Maps commands one at a time, never in parallel, with about 60 seconds between runs. Claude Code blocks a standalone foreground `sleep`, so run the whole batch as **one** Bash call with `run_in_background: true`, which re-invokes you when it exits. Inside that call, chain the runs with the pause, write each run's output to its own log, and stop on a block:
+
+```bash
+cd ~/projects-mvp/scraper-skill && \
+for run in "PH-HOSP|hospital|Metro Manila, PH|50|" "PH-ECON|electrical contractor|Cebu City, PH||4.0" "MY-OG|oil and gas company|Miri, Sarawak, Malaysia||"; do
+  IFS='|' read -r seg search loc min_reviews min_rating <<< "$run"
+  args=(--search "$search" --location "$loc" --limit 20 --enrich --format json)
+  [ -n "$min_reviews" ] && args+=(--min-reviews "$min_reviews")
+  [ -n "$min_rating" ] && args+=(--min-rating "$min_rating")
+  log="scrape_output/batch_${seg}_$(date +%H%M%S).log"
+  .venv/bin/python scripts/pipeline_runner.py "${args[@]}" > "$log" 2>&1
+  grep -q "blocked the request" "$log" && { echo "BLOCKED at $seg"; break; }
+  sleep 60
+done
+```
+
+Each entry is `segment_id|search|location|min_reviews|min_rating` (leave a filter empty to omit it), with one entry per search × location. Keep the argument array: zsh doesn't word-split an unquoted variable, so a single `$extra` string would reach the scraper as one broken argument.
+
+When it finishes, read each `batch_*.log`. Record `{segment_id}={json path from the "Files:" line}`. A log without a "Files:" line means no results; note it and move on. If the batch stopped at `BLOCKED`, report what finished and offer to resume the rest later.
 
 ## Step P4: Merge
 
@@ -138,7 +158,7 @@ cd ~/projects-mvp/scraper-skill && .venv/bin/python ~/.claude/skills/leads-scrap
   --out scrape_output/portfolio_leads_{YYYYMMDD}.xlsx
 ```
 
-The merge removes duplicates by Place ID. A business found under several segments keeps its highest priority and lists every matching segment ID. Rows are sorted by priority, then quality score, and each row carries `service_lines` (the pitch angle) and an `Email Possibly Guessed` flag.
+The merge removes duplicates by Place ID. A business found under several segments keeps its highest priority and lists every matching segment ID. Rows are sorted by priority, then quality score, and each row carries `service_lines` (the pitch angle) and an `Email Possibly Guessed` flag. The flag comes from `email_source` when the export has it, and from the `info@{website domain}` pattern for older exports.
 
 ## Step P5: Report and hand off
 
@@ -277,15 +297,15 @@ Top 5 (by quality score):
 
 ## Setup: Virtual environment
 
-The project uses a venv at `~/projects-mvp/scraper-skill/.venv`, and every command calls `.venv/bin/python` directly. If Step 0 reports it missing, run the following (after user confirmation):
+The project uses a venv at `~/projects-mvp/scraper-skill/.venv`, and every command calls `.venv/bin/python` directly. It needs Python 3.10 or newer: system `python3` on this Mac is 3.9.6, and `mcp_install.sh` installs the MCP SDK (`mcp`), which requires 3.10+. If Step 0 reports the venv missing, run the following (after user confirmation):
 
 ```bash
 cd ~/projects-mvp/scraper-skill
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-playwright install chromium
+uv venv --seed --python 3.12 .venv   # --seed adds pip, which the install script calls
+bash mcp_install.sh                  # sees the existing .venv; installs requirements, mcp, Chromium
 ```
+
+The venv's Python lives under `~/.local/share/uv/python/`. If uv ever removes that version, `.venv/bin/python` breaks: delete `.venv` and run the two commands again.
 
 ---
 

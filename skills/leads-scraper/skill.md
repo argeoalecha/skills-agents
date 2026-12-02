@@ -55,7 +55,7 @@ cd ~/projects-mvp/scraper-skill && test -x .venv/bin/python && echo VENV_OK || e
 
 - **Facebook/Instagram with `--session-file`** uses the user's logged-in cookies. That is against Meta's terms and puts the account at risk of a ban. Say so before using a session file. Treat the cookie file as a credential: keep it outside the repo and never print its contents.
 - **Personal data (RA 10173, Data Privacy Act).** IG/FB profiles and sole-proprietor listings often hold personal names, phones and emails. Keep exports local. Don't upload them anywhere public, and remind the user that cold outreach to individuals needs a lawful basis.
-- **Google Sheets:** a *new* spreadsheet is shared as "anyone with the link can view" (see Setup: Google Sheets). Confirm this with the user before passing `--sheets` without `--sheets-id`.
+- **Google Sheets:** a *new* spreadsheet is shared privately with the one address in `GOOGLE_SHEETS_SHARE_WITH`, never by link (see Setup: Google Sheets). Don't add other people to it without the user's say-so.
 
 ---
 
@@ -316,6 +316,7 @@ Required only when `--sheets` is used.
 **Check first:**
 ```bash
 echo $GOOGLE_SHEETS_CREDENTIALS_PATH
+echo $GOOGLE_SHEETS_SHARE_WITH   # needed unless --sheets-id is passed
 ```
 
 **If not set:**
@@ -326,17 +327,18 @@ Google Sheets upload requires a service account JSON.
 2. Create a service account → download JSON key
 3. Enable Google Sheets API and Google Drive API in your project
 4. Run: export GOOGLE_SHEETS_CREDENTIALS_PATH=~/path/to/service-account.json
-5. Add to ~/.zshrc to persist
+5. Run: export GOOGLE_SHEETS_SHARE_WITH=<your Google account email>
+6. Add both to ~/.zshrc to persist
 
 Then retry the scrape with --sheets.
 ```
 
-Never proceed with `--sheets` if the env var is unset — surface the setup instructions instead.
+Never proceed with `--sheets` if `GOOGLE_SHEETS_CREDENTIALS_PATH` is unset, or if `GOOGLE_SHEETS_SHARE_WITH` is unset and no `--sheets-id` is given. The runner exits before scraping in either case; surface the setup instructions instead.
 
 **How the upload behaves (`scripts/sheets_exporter.py`), so tell the user before uploading:**
 - Google Maps only. The FB/IG runner has no `--sheets` flag.
-- **Without `--sheets-id`:** creates a new spreadsheet shared as **anyone with the link can view**. Scraped contact data becomes viewable by anyone who has the URL. Get explicit confirmation, or suggest uploading into an existing private sheet with `--sheets-id`.
-- **With `--sheets-id`:** writes into a tab named `--sheets-title`. If that tab already exists, it is **overwritten from A1**, not appended. Use a new title to keep earlier data.
+- **Without `--sheets-id`:** creates a new spreadsheet owned by the service account and shares it (editor, no notification email) only with `GOOGLE_SHEETS_SHARE_WITH`. It is never link-shared.
+- **With `--sheets-id`:** the spreadsheet must already be shared with the service account's email as an editor; `GOOGLE_SHEETS_SHARE_WITH` is not used. The upload writes into a tab named `--sheets-title`. If that tab already exists, it is **overwritten from A1**, not appended. Use a new title to keep earlier data.
 - The Sheets columns omit `quality_score` and `completeness`. Tiers live only in the local JSON/CSV/XLSX.
 
 ---
@@ -348,7 +350,7 @@ Never proceed with `--sheets` if the env var is unset — surface the setup inst
 | "No results found" | Suggest broader search or different location |
 | "Google Maps blocked" | Tell user to wait 5–10 minutes and retry |
 | "playwright not found" / `ModuleNotFoundError` | Run setup (venv + `pip install -r requirements.txt` + `playwright install chromium`) |
-| "Missing GOOGLE_SHEETS_CREDENTIALS_PATH" | Surface Google Sheets setup instructions |
+| "Missing GOOGLE_SHEETS_CREDENTIALS_PATH" / "GOOGLE_SHEETS_SHARE_WITH, which is not set" | Surface Google Sheets setup instructions |
 | Import errors | Confirm the command used `.venv/bin/python` and deps are installed |
 
 ---

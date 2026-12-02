@@ -204,9 +204,9 @@ From the user's message, extract:
 | `--sheets-id` | none | Optional existing spreadsheet ID |
 | `--sheets-title` | auto | Default: "{search} - {timestamp}" |
 
-Philippines location rule: if the location is any PH city, province, or region (Manila, Cebu, Makati, Davao, Quezon City, Metro Manila, BGC, Taguig, Boracay, etc.), append ", PH" yourself before passing it. The script's own auto-append uses a fixed city list, so it misses places like BGC and Boracay.
+Philippines location rule: if the location is any PH city, province, or region (Manila, Cebu, Makati, Davao, Quezon City, Metro Manila, BGC, Taguig, Boracay, etc.), append ", PH" yourself before passing it. The script's own auto-append only knows a fixed list of names (it covers BGC, Boracay, Pateros and the Metro Manila cities, but not every town), so don't rely on it.
 
-Non-PH locations: the script's auto-append matches by substring, so it wrongly adds ", PH" to any location containing "ph" or a listed PH name. Examples: "Phoenix, AZ", "Nagasaki" (contains "naga"), "San Juan, Puerto Rico". For a non-PH location, tell the user it may be mis-tagged. After the run, check the logged `URL:` line, and warn if ", PH" was appended.
+Non-PH locations: the script checks only the last comma-separated part, as a whole name (accents ignored, "City"/"City of" stripped), so "Phoenix, AZ", "Nagasaki" and "San Juan, Puerto Rico" are left alone. A bare name shared with a PH place, with no country (e.g. "San Juan", "Santa Rosa", "San Fernando"), still gets ", PH". For a non-PH place, always pass the country or state ("Santa Rosa, CA"). After the run, check the logged `URL:` line, and warn if ", PH" was appended.
 
 ---
 

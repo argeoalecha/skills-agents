@@ -7,6 +7,9 @@ description: >
   Triggers on /leads-scraper, "scrape [X] in [Y]", "find [business type] in [city]",
   "get leads for [X]", "scrape Google Maps", "scrape Facebook pages",
   "scrape Instagram accounts", "scrape these IG profiles", "get data from Facebook".
+  Also runs portfolio-matched prospecting for the owner's E&I / energy-monitoring /
+  asset-integrity / oil & gas consulting practice: "find leads for my consulting",
+  "leads matching my resume/portfolio", "find clients for my services", "portfolio leads".
 ---
 
 # leads-scraper
@@ -28,7 +31,7 @@ Runs scrapers from `~/projects-mvp/scraper-skill/`:
 - **Facebook** → `scripts/social_pipeline_runner.py --platform fb` — scrape public pages by slug
 - **Instagram** → `scripts/social_pipeline_runner.py --platform ig` — scrape public profiles by username
 
-**Detect the platform first** from the user's message, then follow the matching section below.
+**Detect the mode first** from the user's message, then follow the matching section below: PORTFOLIO-MATCHED LEADS for leads matching the owner's resume, portfolio or services; otherwise GOOGLE MAPS, FACEBOOK or INSTAGRAM.
 
 Pipeline: Query builder → Playwright scraper → Website enrichment → Export (JSON/CSV/XLSX) → optional Google Sheets upload.
 
@@ -99,6 +102,63 @@ Max score: Maps 6, **Facebook 5**, Instagram 6. Social links on Maps appear in `
 ### Cross-Platform Merge Note
 
 The scrapers do **not** merge across platforms. Each run exports its own file. Merge only when the user asks, as a manual step over the exported JSON: match records on `website` domain, take the best non-empty value per field, and recompute the score by hand. Say that the merged score is your computation, not scraper output.
+
+---
+
+# PORTFOLIO-MATCHED LEADS
+
+Prospecting for the owner's own consulting services, not a generic scrape. Use it when the user asks for leads that match their resume, portfolio, or services.
+
+The buyer segments live in `references/portfolio-segments.json` (single source of truth). Each segment has an `id`, `market` (PH/MY), `priority` (P1 direct buyer, P2 buyer or channel partner, P3 opportunistic), `service_lines`, Maps `searches`, `locations`, optional `filters` and a `note`. Read it at the start of every run. To add or retire a segment, edit that file, not this one.
+
+| Market | P1 | P2 | P3 |
+|---|---|---|---|
+| PH | Hospitals · Universities/colleges · Manufacturing & industrial estates · Power plants · Refineries/LNG/fuel terminals | Electric cooperatives · Data centers · Malls/property/FM · Cold storage & food processing · Electrical contractors & engineering firms | Technical training centers |
+| MY | Oil & gas operators and service companies | Engineering & EPC consultancies · Petrochemical & gas processing | O&G training providers |
+
+## Step P1: Pick the batch
+
+Ask, in one question, which markets and priorities to run. Default to **all P1 segments, first location of each, `--limit 20`**. Each search × location is one Maps run, so show the run count before going further. Above 12 runs, suggest splitting the work across sessions: Google Maps rate-limits repeated searches.
+
+## Step P2: Preview and confirm
+
+Show the run plan as a table (segment id · search · location · flags), then the usual "Proceed? (yes/no)". Use the Maps command template with `--format json` (the merge step needs JSON), plus `--enrich` and any segment `filters` (`min_reviews`, `min_rating`).
+
+## Step P3: Run sequentially
+
+Run one Maps command at a time, never in parallel, waiting about 60 seconds between runs. After each run, record `{segment_id}={json path from the "Files:" line}`. If a run reports "Google Maps blocked", stop the batch, report what finished, and offer to resume the rest later. Runs that return no results are fine; note them and move on.
+
+## Step P4: Merge
+
+```bash
+cd ~/projects-mvp/scraper-skill && .venv/bin/python ~/.claude/skills/leads-scraper/scripts/merge_segment_runs.py \
+  --segments ~/.claude/skills/leads-scraper/references/portfolio-segments.json \
+  --run PH-HOSP=scrape_output/businesses_{ts}.json \
+  --run MY-OG=scrape_output/businesses_{ts}.json \
+  --out scrape_output/portfolio_leads_{YYYYMMDD}.xlsx
+```
+
+The merge removes duplicates by Place ID. A business found under several segments keeps its highest priority and lists every matching segment ID. Rows are sorted by priority, then quality score, and each row carries `service_lines` (the pitch angle) and an `Email Possibly Guessed` flag.
+
+## Step P5: Report and hand off
+
+```
+Portfolio leads: {N} unique from {runs} runs → {xlsx path}
+  P1: {n} (A {a} / B {b} / C {c})   P2: ...   P3: ...
+  {g} emails possibly guessed — verify before sending
+
+Top 10 (P1 first, then score):
+1. [{segment_id}] {name} — Tier {tier} · {service_lines}
+   {phone} · {email}{" (possibly guessed)"} · {website}
+```
+
+Then offer the next steps:
+- **Electric cooperatives (PH-ECOOP):** chain the merged `Facebook` column into the FACEBOOK SCRAPER (bare slugs) to get contact data the cooperatives post only on Facebook.
+- **P1 Tier A leads:** `/web-research {website}` for one-target prospect qualification before outreach.
+- **Qualified prospect:** `/proposal-tech` + `/proposal-comm` (Philippines variant for PH; Malaysia O&G variant for MY-*).
+- **Scoping a won engagement:** `orchestrator-scope` agent (as-built, energy monitoring, SLD audit, digital twin work).
+
+Segment notes to repeat in the report: large O&G operators buy through vendor registration and tenders, not cold outreach (MY-OG). Maps data on O&G firms is thin; LinkedIn is the stronger channel there, and this scraper does not cover LinkedIn.
 
 ---
 

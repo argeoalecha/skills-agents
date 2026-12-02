@@ -1,0 +1,162 @@
+{
+  "portfolio": "Owner's consulting practice: electrical & instrumentation (E&I) engineering, energy monitoring & dashboards, as-built electrical documentation, asset integrity & reliability (RAM, RCFA, LOPC), process safety (HAZOP/HAZID/IPF), legacy installation modernization, maintenance data analytics / predictive ML, technical training. 25+ yrs upstream oil & gas (Malaysia offshore/onshore).",
+  "priorities": {
+    "P1": "Direct buyer of a core service line - pursue first",
+    "P2": "Plausible buyer or channel partner - pursue after P1",
+    "P3": "Opportunistic (training, small engagements)"
+  },
+  "segments": [
+    {
+      "id": "PH-HOSP",
+      "market": "PH",
+      "priority": "P1",
+      "segment": "Hospitals",
+      "service_lines": "Energy monitoring dashboard, as-built SLD, PEC electrical compliance audit, critical-power reliability",
+      "searches": ["hospital", "medical center"],
+      "locations": ["Metro Manila, PH", "Cebu City, PH", "Davao City, PH"],
+      "filters": {"min_reviews": 50}
+    },
+    {
+      "id": "PH-CAMPUS",
+      "market": "PH",
+      "priority": "P1",
+      "segment": "Universities & colleges",
+      "service_lines": "Campus electrical assessment, as-built documentation, energy monitoring dashboard, technical training",
+      "searches": ["university", "college"],
+      "locations": ["Metro Manila, PH", "Cebu City, PH", "Iloilo City, PH", "Davao City, PH"],
+      "filters": {"min_reviews": 50}
+    },
+    {
+      "id": "PH-MFG",
+      "market": "PH",
+      "priority": "P1",
+      "segment": "Manufacturing plants & industrial estates",
+      "service_lines": "Predictive maintenance analytics, asset register, energy monitoring, E&I modernization of legacy lines",
+      "searches": ["manufacturing plant", "industrial park", "factory"],
+      "locations": ["Calamba, Laguna, PH", "Santo Tomas, Batangas, PH", "General Trias, Cavite, PH", "Clark, Pampanga, PH", "Lapu-Lapu City, Cebu, PH"],
+      "filters": {}
+    },
+    {
+      "id": "PH-PWR",
+      "market": "PH",
+      "priority": "P1",
+      "segment": "Power plants & renewable generation",
+      "service_lines": "Asset integrity & reliability, RCFA, E&I modernization, SCADA/monitoring retrofit, HAZOP facilitation",
+      "searches": ["power plant", "solar power plant", "geothermal power plant"],
+      "locations": ["Batangas, PH", "Bataan, PH", "Negros Occidental, PH", "Leyte, PH", "Misamis Oriental, PH"],
+      "filters": {}
+    },
+    {
+      "id": "PH-OGTERM",
+      "market": "PH",
+      "priority": "P1",
+      "segment": "Refineries, LNG & fuel terminals",
+      "service_lines": "Asset integrity (LOPC reduction), HAZOP/HAZID, process safety, E&I engineering",
+      "searches": ["oil refinery", "LNG terminal", "fuel depot", "oil terminal"],
+      "locations": ["Batangas City, PH", "Limay, Bataan, PH", "Subic, Zambales, PH", "Cebu, PH"],
+      "filters": {}
+    },
+    {
+      "id": "PH-ECOOP",
+      "market": "PH",
+      "priority": "P2",
+      "segment": "Electric cooperatives & distribution utilities",
+      "service_lines": "Substation/feeder monitoring dashboards, asset register, reliability analytics",
+      "searches": ["electric cooperative"],
+      "locations": ["Luzon, PH", "Visayas, PH", "Mindanao, PH"],
+      "filters": {},
+      "note": "Most coops publish contact data on Facebook - chain enriched facebook links into the FB scraper."
+    },
+    {
+      "id": "PH-DC",
+      "market": "PH",
+      "priority": "P2",
+      "segment": "Data centers",
+      "service_lines": "Critical-power monitoring, as-built SLD, SLA/performance analytics",
+      "searches": ["data center"],
+      "locations": ["Metro Manila, PH", "Cebu, PH"],
+      "filters": {}
+    },
+    {
+      "id": "PH-FM",
+      "market": "PH",
+      "priority": "P2",
+      "segment": "Malls, property & facility management",
+      "service_lines": "Building energy monitoring/submetering dashboards, as-built documentation, maintenance asset register",
+      "searches": ["shopping mall", "property management company", "facility management services"],
+      "locations": ["Metro Manila, PH", "Cebu City, PH"],
+      "filters": {}
+    },
+    {
+      "id": "PH-COLD",
+      "market": "PH",
+      "priority": "P2",
+      "segment": "Cold storage & food processing",
+      "service_lines": "Energy monitoring, rotating-equipment reliability, predictive maintenance",
+      "searches": ["cold storage", "food processing plant"],
+      "locations": ["Metro Manila, PH", "Bulacan, PH", "Cavite, PH", "Cebu, PH"],
+      "filters": {}
+    },
+    {
+      "id": "PH-ECON",
+      "market": "PH",
+      "priority": "P2",
+      "segment": "Electrical contractors & engineering firms (channel partners)",
+      "service_lines": "Subcontract E&I design, SLD audit, arc flash / short-circuit studies, as-built packages",
+      "searches": ["electrical contractor", "electrical engineering services", "engineering consultancy"],
+      "locations": ["Metro Manila, PH", "Cebu City, PH", "Davao City, PH"],
+      "filters": {"min_rating": 4.0}
+    },
+    {
+      "id": "PH-TRAIN",
+      "market": "PH",
+      "priority": "P3",
+      "segment": "Technical training centers",
+      "service_lines": "Instructor-led process systems, E&I, and data analytics training",
+      "searches": ["technical training center", "TESDA training center"],
+      "locations": ["Metro Manila, PH", "Batangas, PH", "Cebu City, PH"],
+      "filters": {}
+    },
+    {
+      "id": "MY-OG",
+      "market": "MY",
+      "priority": "P1",
+      "segment": "Oil & gas operators and service companies",
+      "service_lines": "Asset integrity & reliability, HAZOP/HAZID, legacy E&I modernization, production-enhancement review, predictive analytics",
+      "searches": ["oil and gas company", "oil and gas services"],
+      "locations": ["Miri, Sarawak, Malaysia", "Bintulu, Sarawak, Malaysia", "Kuala Lumpur, Malaysia", "Kemaman, Terengganu, Malaysia", "Labuan, Malaysia", "Kota Kinabalu, Sabah, Malaysia"],
+      "filters": {},
+      "note": "Large operators buy through vendor registration and tenders, not cold outreach - use these leads for service companies and contractors."
+    },
+    {
+      "id": "MY-EPC",
+      "market": "MY",
+      "priority": "P2",
+      "segment": "Engineering & EPC consultancies",
+      "service_lines": "Contract E&I lead engineering, FAT/commissioning support, process safety studies",
+      "searches": ["engineering consultancy", "EPC contractor"],
+      "locations": ["Kuala Lumpur, Malaysia", "Miri, Sarawak, Malaysia", "Johor Bahru, Malaysia"],
+      "filters": {}
+    },
+    {
+      "id": "MY-PETCHEM",
+      "market": "MY",
+      "priority": "P2",
+      "segment": "Petrochemical & gas processing plants",
+      "service_lines": "Asset integrity, RCFA, de-bottlenecking / control-system tuning, process safety",
+      "searches": ["petrochemical plant", "gas processing plant"],
+      "locations": ["Bintulu, Sarawak, Malaysia", "Kerteh, Terengganu, Malaysia", "Pengerang, Johor, Malaysia"],
+      "filters": {}
+    },
+    {
+      "id": "MY-TRAIN",
+      "market": "MY",
+      "priority": "P3",
+      "segment": "Oil & gas training providers",
+      "service_lines": "Process systems operations and data analytics instruction",
+      "searches": ["oil and gas training centre"],
+      "locations": ["Kuala Lumpur, Malaysia", "Miri, Sarawak, Malaysia"],
+      "filters": {}
+    }
+  ]
+}

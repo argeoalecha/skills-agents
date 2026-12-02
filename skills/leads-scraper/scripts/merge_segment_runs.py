@@ -124,7 +124,11 @@ def main() -> None:
             "address": rec.get("address", ""),
             "phone": rec.get("phone", ""),
             "email": email,
-            "email_possibly_guessed": bool(site_domain) and email.lower() == f"info@{site_domain}",
+            "email_possibly_guessed": (
+                rec["email_source"] == "guessed"
+                if "email_source" in rec
+                else bool(site_domain) and email.lower() == f"info@{site_domain}"
+            ),
             "website": rec.get("website", ""),
             "facebook": social.get("facebook", ""),
             "linkedin": social.get("linkedin", ""),

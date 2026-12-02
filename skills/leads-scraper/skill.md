@@ -11,10 +11,12 @@ description: >
 
 # leads-scraper
 
-**NOT this skill:** Clutch/DesignRush/Legiit directory scraping, lead scoring/tiering, cold email drafts, or SEO agency campaign → use `/seo-leads-gen` instead.
+**NOT this skill:**
+- Clutch/DesignRush/Legiit directory scraping, SEO-agency lead scoring, cold email drafts, or SEO agency campaign → use `/seo-leads-gen` instead.
+- Deep intel on one target URL (client intake, prospect qualification) → use `/web-research` instead.
 
 Trigger on:
-- `/scrape` (any platform)
+- `/leads-scraper` (any platform)
 - "scrape [X] in [Y]" | "find [business type] in [city]" | "get leads for [X]" | "scrape Google Maps" | "find [X] on Google Maps"
 - "scrape Facebook [pages/page]" | "scrape these FB pages" | "get data from Facebook"
 - "scrape Instagram [profiles/accounts]" | "scrape these IG accounts" | "get data from Instagram"
@@ -37,6 +39,21 @@ Pipeline: Query builder → Playwright scraper → Website enrichment → Export
 
 Working directory: `~/projects-mvp/scraper-skill/`
 
+## Step 0: Preflight (every run)
+
+```bash
+cd ~/projects-mvp/scraper-skill && test -x .venv/bin/python && echo VENV_OK || echo VENV_MISSING
+```
+
+- `VENV_MISSING` → do not run any scraper. System `python3` lacks the dependencies. Show the setup commands from **Setup: Virtual environment**, and run them only after the user confirms.
+- `VENV_OK` → run every command below with `.venv/bin/python`, not bare `python3`.
+
+## Compliance guardrails
+
+- **Facebook/Instagram with `--session-file`** uses the user's logged-in cookies. That is against Meta's terms and puts the account at risk of a ban. Say so before using a session file. Treat the cookie file as a credential: keep it outside the repo and never print its contents.
+- **Personal data (RA 10173, Data Privacy Act).** IG/FB profiles and sole-proprietor listings often hold personal names, phones and emails. Keep exports local. Don't upload them anywhere public, and remind the user that cold outreach to individuals needs a lawful basis.
+- **Google Sheets:** a *new* spreadsheet is shared as "anyone with the link can view" (see Setup: Google Sheets). Confirm this with the user before passing `--sheets` without `--sheets-id`.
+
 ---
 
 ## Lead Enhancement Per Record
@@ -55,8 +72,12 @@ Every lead — regardless of platform — gets a **quality score (0–6)** and a
 | `followers ≥ 1,000` (FB / IG only) | +1 |
 | `is_business_account = true` (IG only) | +1 |
 
+Max score: Maps 6, **Facebook 5**, Instagram 6. Social links on Maps appear in `completeness` as missing but earn no points.
+
+**Guessed emails:** with `--enrich`, a Maps record with a website but no email found on the site gets `info@{domain}`. That guess earns the full +2 email points. The exports don't mark guesses. In reports, label any email equal to `info@{website domain}` as "possibly guessed — verify before sending".
+
 **Tiers:**
-- **A (5–6 pts)** — contact this week; strong signals, likely reachable
+- **A (5–6 pts; FB: 5)** — contact this week; strong signals, likely reachable
 - **B (3–4 pts)** — contact next week; partial data, worth a manual check
 - **C (0–2 pts)** — low value; missing most contact fields
 
@@ -64,7 +85,7 @@ Every lead — regardless of platform — gets a **quality score (0–6)** and a
 
 **Google Maps (`--enrich`):**
 `name · address · phone · rating · reviews · category · website`
-→ enriched: `email` (crawled from homepage + /contact + /about, fallback to `info@domain`) · `social_links` (FB, IG, LinkedIn found on the site)
+→ enriched: `email` (crawled from homepage + up to 4 contact/about pages, fallback to `info@domain`) · `social_media` (dict of up to 10 platforms found on the site: facebook, instagram, twitter, linkedin, tiktok, youtube, whatsapp, viber, telegram, github)
 → computed: `quality_score · completeness` (e.g. `4/6 — missing: social links`)
 
 **Facebook:**
@@ -77,13 +98,13 @@ Every lead — regardless of platform — gets a **quality score (0–6)** and a
 
 ### Cross-Platform Merge Note
 
-When the same business has been scraped from multiple platforms (Maps + FB + IG), merge records by matching on `website` domain. A merged record inherits the best value for each field across all sources and earns a higher quality score from the combined data.
+The scrapers do **not** merge across platforms. Each run exports its own file. Merge only when the user asks, as a manual step over the exported JSON: match records on `website` domain, take the best non-empty value per field, and recompute the score by hand. Say that the merged score is your computation, not scraper output.
 
 ---
 
 # GOOGLE MAPS SCRAPER
 
-Entrypoint: `python3 scripts/pipeline_runner.py`
+Entrypoint: `.venv/bin/python scripts/pipeline_runner.py`
 
 ## Step 1: Extract parameters
 
@@ -103,7 +124,9 @@ From the user's message, extract:
 | `--sheets-id` | none | Optional existing spreadsheet ID |
 | `--sheets-title` | auto | Default: "{search} - {timestamp}" |
 
-Philippines location rule: if the location is any PH city, province, or region (Manila, Cebu, Makati, Davao, Quezon City, Metro Manila, BGC, Taguig, etc.), append ", PH" if not already present.
+Philippines location rule: if the location is any PH city, province, or region (Manila, Cebu, Makati, Davao, Quezon City, Metro Manila, BGC, Taguig, Boracay, etc.), append ", PH" yourself before passing it. The script's own auto-append uses a fixed city list, so it misses places like BGC and Boracay.
+
+Non-PH locations: the script's auto-append matches by substring, so it wrongly adds ", PH" to any location containing "ph" or a listed PH name. Examples: "Phoenix, AZ", "Nagasaki" (contains "naga"), "San Juan, Puerto Rico". For a non-PH location, tell the user it may be mis-tagged. After the run, check the logged `URL:` line, and warn if ", PH" was appended.
 
 ---
 
@@ -120,7 +143,7 @@ About to scrape:
   Google Sheets: {yes/no}
 
 Command:
-  cd ~/projects-mvp/scraper-skill && python3 scripts/pipeline_runner.py \
+  cd ~/projects-mvp/scraper-skill && .venv/bin/python scripts/pipeline_runner.py \
     --search "{search}" --location "{location}" --limit {limit} [flags...]
 
 Proceed? (yes/no)
@@ -135,7 +158,7 @@ Wait for confirmation before running.
 ### Command template
 
 ```bash
-cd ~/projects-mvp/scraper-skill && python3 scripts/pipeline_runner.py \
+cd ~/projects-mvp/scraper-skill && .venv/bin/python scripts/pipeline_runner.py \
   --search "{search}" \
   --location "{location}" \
   --limit {limit} \
@@ -171,7 +194,7 @@ Only include optional flags when they have values.
 
 ## Step 4: Report results
 
-After the command completes, report:
+The console summary prints tier counts and the top 5 with score, rating, address and email only. Get phone and website from the exported file: read the `.json` if one was written, otherwise the `.xlsx` with openpyxl. After the command completes, report:
 
 ```
 Scraped {N} businesses
@@ -194,15 +217,7 @@ Top 5 (by quality score):
 
 ## Setup: Virtual environment
 
-The project uses a venv. Activate before running:
-
-```bash
-cd ~/projects-mvp/scraper-skill
-source .venv/bin/activate  # if venv exists
-python3 scripts/pipeline_runner.py ...
-```
-
-If not set up:
+The project uses a venv at `~/projects-mvp/scraper-skill/.venv`, and every command calls `.venv/bin/python` directly. If Step 0 reports it missing, run the following (after user confirmation):
 
 ```bash
 cd ~/projects-mvp/scraper-skill
@@ -238,6 +253,12 @@ Then retry the scrape with --sheets.
 
 Never proceed with `--sheets` if the env var is unset — surface the setup instructions instead.
 
+**How the upload behaves (`scripts/sheets_exporter.py`), so tell the user before uploading:**
+- Google Maps only. The FB/IG runner has no `--sheets` flag.
+- **Without `--sheets-id`:** creates a new spreadsheet shared as **anyone with the link can view**. Scraped contact data becomes viewable by anyone who has the URL. Get explicit confirmation, or suggest uploading into an existing private sheet with `--sheets-id`.
+- **With `--sheets-id`:** writes into a tab named `--sheets-title`. If that tab already exists, it is **overwritten from A1**, not appended. Use a new title to keep earlier data.
+- The Sheets columns omit `quality_score` and `completeness`. Tiers live only in the local JSON/CSV/XLSX.
+
 ---
 
 ## Error handling
@@ -246,9 +267,9 @@ Never proceed with `--sheets` if the env var is unset — surface the setup inst
 |---|---|
 | "No results found" | Suggest broader search or different location |
 | "Google Maps blocked" | Tell user to wait 5–10 minutes and retry |
-| "playwright not found" | Run setup (venv + `pip install -r requirements.txt` + `playwright install chromium`) |
+| "playwright not found" / `ModuleNotFoundError` | Run setup (venv + `pip install -r requirements.txt` + `playwright install chromium`) |
 | "Missing GOOGLE_SHEETS_CREDENTIALS_PATH" | Surface Google Sheets setup instructions |
-| Import errors | Check venv is activated and deps installed |
+| Import errors | Confirm the command used `.venv/bin/python` and deps are installed |
 
 ---
 
@@ -256,22 +277,22 @@ Never proceed with `--sheets` if the env var is unset — surface the setup inst
 
 ```bash
 # Basic — 30 restaurants in Manila, XLSX output
-python3 scripts/pipeline_runner.py --search "restaurants" --location "Manila, PH" --format xlsx
+.venv/bin/python scripts/pipeline_runner.py --search "restaurants" --location "Manila, PH" --format xlsx
 
 # Lead generation — 100 dental clinics in Cebu, with email enrichment
-python3 scripts/pipeline_runner.py --search "dental clinics" --location "Cebu City, PH" \
+.venv/bin/python scripts/pipeline_runner.py --search "dental clinics" --location "Cebu City, PH" \
   --limit 100 --enrich --min-rating 4.0 --format xlsx
 
 # Market research — coffee shops sorted by review count
-python3 scripts/pipeline_runner.py --search "coffee shops" --location "BGC, Taguig, PH" \
+.venv/bin/python scripts/pipeline_runner.py --search "coffee shops" --location "BGC, Taguig, PH" \
   --limit 50 --enrich --sort reviews --format csv
 
 # Upload to Google Sheets
-python3 scripts/pipeline_runner.py --search "hotels" --location "Boracay, PH" \
+.venv/bin/python scripts/pipeline_runner.py --search "hotels" --location "Boracay, PH" \
   --limit 30 --format xlsx --sheets --sheets-title "Boracay Hotels"
 
 # Replay a previous run
-python3 scripts/pipeline_runner.py --config scrape_output/run_record_20260309_120000.json
+.venv/bin/python scripts/pipeline_runner.py --config scrape_output/run_record_20260309_120000.json
 ```
 
 ---
@@ -288,7 +309,7 @@ Results are saved to `~/projects-mvp/scraper-skill/scrape_output/`:
 
 # FACEBOOK SCRAPER
 
-Entrypoint: `python3 scripts/social_pipeline_runner.py --platform fb`
+Entrypoint: `.venv/bin/python scripts/social_pipeline_runner.py --platform fb`
 
 ## Step 1: Extract parameters
 
@@ -302,7 +323,10 @@ From the user's message, extract:
 | `sort` | followers | `followers` / `name` |
 | `session_file` | none | Path to cookie JSON — ask user if they want authenticated scraping |
 
-If the user provides full Facebook URLs, extract the slug from the URL.
+Always pass a bare slug: normalize URLs yourself, because the script only strips `http(s)://(www.)facebook.com/` and `facebook.com/`. Handle these by hand:
+- `m.facebook.com/x`, `web.facebook.com/x`, `www.facebook.com/x` (no scheme) → `x`
+- strip query strings and trailing paths: `facebook.com/x?ref=abc` → `x`
+- `facebook.com/profile.php?id=123` has no slug. Tell the user that numeric-ID pages aren't supported.
 If the user provides a file of pages, use `--input {file}`.
 
 ## Step 2: Show preview and confirm
@@ -315,7 +339,7 @@ About to scrape Facebook pages:
   Auth:     {session_file or "none (public data only)"}
 
 Command:
-  cd ~/projects-mvp/scraper-skill && python3 scripts/social_pipeline_runner.py \
+  cd ~/projects-mvp/scraper-skill && .venv/bin/python scripts/social_pipeline_runner.py \
     --platform fb --slugs {slugs...} [flags...]
 
 Proceed? (yes/no)
@@ -324,8 +348,7 @@ Proceed? (yes/no)
 ## Step 3: Run the command
 
 ```bash
-cd ~/projects-mvp/scraper-skill && source .venv/bin/activate && \
-python3 scripts/social_pipeline_runner.py \
+cd ~/projects-mvp/scraper-skill && .venv/bin/python scripts/social_pipeline_runner.py \
   --platform fb \
   --slugs {slug1} {slug2} ... \
   --format {format} \
@@ -348,17 +371,19 @@ Or from a file:
 | "from this list / from a file" | `--input {file}` |
 | "as a spreadsheet" | `--format xlsx` |
 | "1000+ followers only" | `--min-followers 1000` |
-| "I'm logged in / use my cookies" | `--session-file cookies.json` |
+| "I'm logged in / use my cookies" | `--session-file {path outside repo}` (warn about Meta ToS first) |
 | "show browser" | `--headed` |
 
 ## Step 4: Report results
+
+The console top 5 shows score, followers, category, email and website. Read phone from the exported file.
 
 ```
 Scraped {N} Facebook pages
 Saved to: {output_file_path(s)}
 
 Quality breakdown:
-  Tier A (5-6 pts): {N} — contact this week
+  Tier A (5 pts): {N} — contact this week
   Tier B (3-4 pts): {N} — worth a manual check
   Tier C (0-2 pts): {N} — low value / missing data
 
@@ -382,7 +407,7 @@ Top 5 (by quality score):
 
 # INSTAGRAM SCRAPER
 
-Entrypoint: `python3 scripts/social_pipeline_runner.py --platform ig`
+Entrypoint: `.venv/bin/python scripts/social_pipeline_runner.py --platform ig`
 
 ## Step 1: Extract parameters
 
@@ -396,7 +421,7 @@ From the user's message, extract:
 | `sort` | followers | `followers` / `name` |
 | `session_file` | none | Path to cookie JSON — ask user if they want authenticated scraping |
 
-Strip leading `@` from usernames automatically. If the user provides full Instagram URLs, extract just the username.
+Strip leading `@` from usernames. For Instagram URLs, pass only the username: the script leaves query strings and trailing slashes in place, so `instagram.com/mycafe_ph/?hl=en` becomes `mycafe_ph/?hl=en` unless you strip it first.
 
 ## Step 2: Show preview and confirm
 
@@ -408,7 +433,7 @@ About to scrape Instagram profiles:
   Auth:     {session_file or "none (public profiles only)"}
 
 Command:
-  cd ~/projects-mvp/scraper-skill && python3 scripts/social_pipeline_runner.py \
+  cd ~/projects-mvp/scraper-skill && .venv/bin/python scripts/social_pipeline_runner.py \
     --platform ig --slugs {usernames...} [flags...]
 
 Proceed? (yes/no)
@@ -417,8 +442,7 @@ Proceed? (yes/no)
 ## Step 3: Run the command
 
 ```bash
-cd ~/projects-mvp/scraper-skill && source .venv/bin/activate && \
-python3 scripts/social_pipeline_runner.py \
+cd ~/projects-mvp/scraper-skill && .venv/bin/python scripts/social_pipeline_runner.py \
   --platform ig \
   --slugs {username1} {username2} ... \
   --format {format} \
@@ -442,10 +466,12 @@ Or from a file:
 | "from a file" | `--input {file}` |
 | "as a spreadsheet" | `--format xlsx` |
 | "1000+ followers only" | `--min-followers 1000` |
-| "I'm logged in / use my cookies" | `--session-file cookies.json` |
+| "I'm logged in / use my cookies" | `--session-file {path outside repo}` (warn about Meta ToS first) |
 | "show browser" | `--headed` |
 
 ## Step 4: Report results
+
+The console top 5 shows score, followers, engagement hint, email and link. Read phone, business-account flag and bio from the exported file.
 
 ```
 Scraped {N} Instagram profiles

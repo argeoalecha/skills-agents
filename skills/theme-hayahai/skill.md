@@ -203,7 +203,7 @@ Soft, teal-tinted — never harsh black:
 ## Hover & Press States
 
 - **Coral primary button:** label `#0F3836` (`--fg-on-coral`, 4.5:1 — white is 2.8:1 and fails AA). Hover → `#ff8f73` (lightens; darkening to `#e55a38` fails with teal text). No size change. Shadow strengthens.
-- **Teal primary button:** hover → `#1E6E66`.
+- **Teal primary button:** fill `#1E6E66` with white label (6.0:1; aqua `#25A497` with white is 3.1:1 and fails AA). Hover → `#1C5753`. Aqua stays for icons, borders and accents.
 - **Secondary button:** hover fills `rgba(37,164,151,0.1)` or inverts to dark fill.
 - **Link:** hover swaps teal `#1E6E66` ↔ coral `#ff6b47` (direction depends on theme).
 - **Card:** hover lifts shadow `--shadow-sm` → `--shadow-md`. **Never scale or tilt.**

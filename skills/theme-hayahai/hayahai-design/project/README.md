@@ -160,7 +160,7 @@ Hayah pairs a **distinctive display face** with a **neutral, humanist body**. Th
 ### Hover & press states
 
 - **Buttons (primary, coral):** deep-teal `#0F3836` label (white on coral fails AA). Hover lightens to `#ff8f73`. No size change. Subtle shadow strengthens.
-- **Buttons (primary, teal):** hover darkens to `#1E6E66`.
+- **Buttons (primary, teal):** Ocean `#1E6E66` fill with white label (aqua `#25A497` fails AA with white). Hover darkens to `#1C5753`.
 - **Secondary buttons:** hover fills with `rgba(37,164,151,0.1)` or inverts to dark fill.
 - **Links:** hover swaps from teal `#1E6E66` to coral `#ff6b47`. (Or coral → teal in Coral theme.)
 - **Cards:** hover lifts shadow from `--shadow-sm` to `--shadow-md`. Never scale; never tilt.

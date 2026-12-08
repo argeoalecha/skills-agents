@@ -55,7 +55,7 @@ Use these in components — they auto-flip per `[data-theme]`.
 | `--fg-2` | `--teal-700` | Secondary text |
 | `--fg-3` | `--muted` | Muted / caption |
 | `--fg-on-dark` | `--cream` | Text on dark surfaces |
-| `--fg-on-accent` | `--white` | Text on teal / aqua fills |
+| `--fg-on-accent` | `--white` | Text on teal fills, `--teal-600` and darker (white on aqua `--teal-500` fails, 3.1:1) |
 | `--fg-on-coral` | `--teal-950` | Text on coral fills: CTAs, badges, coral cards (4.5:1) |
 | `--bg-page` | `--cream` | Page background (overridden in Editorial → white, Midnight → teal-950) |
 | `--bg-card` | `--white` | Default card surface |
@@ -156,7 +156,7 @@ background: radial-gradient(ellipse 100% 80% at 50% -20%, rgba(37,164,151,0.15) 
 | Element | Default | Hover | Press |
 |---|---|---|---|
 | Coral primary button | `--coral-500`, `--fg-on-coral` text | `--coral-400` (`#ff8f73`) | lighten, 50ms — darkening fails AA with teal text |
-| Teal primary button | `--teal-700` or `--teal-500` | `--teal-600` (`#1E6E66`) | darken ~6% |
+| Teal primary button | `--teal-600`, white text (6.0:1) — never `--teal-500` (3.1:1) | `--teal-700` (`#1C5753`, 8.3:1) | darken ~6% |
 | Secondary button | transparent + `--teal-500` text | `rgba(37,164,151,0.1)` fill | darken ~6% |
 | Link | `--teal-600` | `--coral-500` (or reversed in Coral theme) | — |
 | Card | `--shadow-sm` | `--shadow-md` (lift only — never scale or tilt) | — |
@@ -210,6 +210,9 @@ WCAG 2.x relative-luminance formula. AA needs 4.5:1 for normal text, 3:1 for lar
 | `--teal-900` | `--coral-500` | 4.3:1 | AA large text only |
 | `#c4401f` (text-safe coral) | `--cream` | 4.8:1 | AA |
 | `#c4401f` (text-safe coral) | `--teal-200` | 4.6:1 | AA |
+| `#ffffff` | `--teal-500` (aqua) | 3.1:1 | **Fail** — use `--teal-600` for filled buttons |
+| `#ffffff` | `--teal-600` (Ocean) | 6.0:1 | AA |
+| `#ffffff` | `--teal-700` | 8.3:1 | AAA |
 
 ### Best practices
 

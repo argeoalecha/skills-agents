@@ -90,7 +90,7 @@
   "components": {
     "button": {
       "primary": {
-        "bg": "#25A497", "text": "#ffffff", "hover": "#1E6E66",
+        "bg": "#1E6E66", "text": "#ffffff", "hover": "#1C5753",
         "padding": "14px 28px", "borderRadius": "12px",
         "font": "Space Grotesk", "fontSize": "15px", "fontWeight": 600,
         "letterSpacing": "-0.01em",
@@ -214,7 +214,7 @@
     "badge": {
       "default": { "bg": "rgba(37,164,151,0.1)", "text": "#1E6E66", "border": "1px solid rgba(37,164,151,0.3)", "borderRadius": "8px" },
       "accent": { "bg": "rgba(255,107,71,0.1)", "text": "#e55a38", "border": "1px solid rgba(255,107,71,0.3)", "borderRadius": "8px" },
-      "new": { "bg": "#25A497", "text": "#ffffff", "borderRadius": "8px" }
+      "new": { "bg": "#1E6E66", "text": "#ffffff", "borderRadius": "8px" }
     },
     "input": {
       "bg": "#ffffff", "border": "1.5px solid rgba(161, 228, 219, 0.5)",

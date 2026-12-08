@@ -18,8 +18,8 @@
   --teal-900: #0a3d3a;          /* Anchor — primary text, deep brand */
   --teal-800: #1a4d47;
   --teal-700: #1C5753;          /* Secondary text on light, card-dark */
-  --teal-600: #1E6E66;          /* Hover, secondary button */
-  --teal-500: #25A497;          /* Primary aqua — links, focus, accents */
+  --teal-600: #1E6E66;          /* Teal button fill (white 6.0:1), secondary button */
+  --teal-500: #25A497;          /* Primary aqua — icons, borders, accents; never behind text (white 3.1:1) */
   --teal-400: #A1E4DB;          /* Light teal — borders, soft surfaces */
   --teal-300: #d8ece8;
   --teal-200: #e8f4f1;          /* Pearl — soft cards, highlights */
@@ -202,7 +202,7 @@
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-body: "Geist", system-ui, sans-serif;
   --bg-page: var(--cream);
-  --primary: var(--teal-500);
+  --primary: var(--teal-600);
   --on-primary: var(--white);
   --t-hero-size: 80px;
   --t-hero-lh: 1.0;

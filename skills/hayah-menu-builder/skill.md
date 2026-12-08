@@ -13,12 +13,12 @@ description: >
 
 # Hayah-AI Menu Builder
 
-Turn any recipe or menu item into a single self-contained, interactive HTML page in the **Hayah-AI Coral** variant (warm consumer / hospitality — see `/theme-hayahai`, the brand's single source of truth). Output is a single HTML file with no build step, mobile-responsive, and AA-contrast on all text. Fonts load from Google Fonts when online and fall back to system serif/sans/mono offline, so the page still renders without a network — the typography just degrades gracefully.
+Turn any recipe or menu item into a single self-contained, interactive HTML page in the **Hayah-AI Coral** variant (warm consumer / hospitality — see `/theme-hayahai`, the brand's single source of truth). Output is a single HTML file with no build step, mobile-responsive, and AA-contrast on all text, including completed steps and optional ingredients (only the logo wordmark, which WCAG exempts, is below 4.5:1). Fonts load from Google Fonts when online and fall back to system serif/sans/mono offline, so the page still renders without a network — the typography just degrades gracefully.
 
 ## What the output gives the end user
 
 - **Servings stepper (1–20)** that live-rescales every ingredient amount.
-- **Tappable step checkboxes** that strike through and dim completed steps.
+- **Tappable step checkboxes** that strike through completed steps and flatten their card to cream (no opacity fade, so text stays AA).
 - **Per-step countdown timers** (start / pause / reset) with a soft chime on completion. Timers run off the wall clock, so they stay correct when the phone locks or the tab is backgrounded.
 - **Embedded Hayah-AI logomark** (arc + coral dot) and wordmark — no external image needed.
 - **Cook's Notes** callout, prep/cook/difficulty meta bar, allergen/seafood-essence badge.
@@ -59,7 +59,7 @@ Turn any recipe or menu item into a single self-contained, interactive HTML page
    Rules for the data:
    - **Units**: use `g, kg, ml, l, tsp, tbsp, cup, oz, lb, pinch`, or `""` for countable items (fold the counting noun into the name, e.g. `"garlic cloves"`).
    - **Amounts** scale linearly from `baseServings`. The template rounds scaled amounts to 2 decimals and strips trailing zeros (e.g. `0.5`, `1.25`) — it does not render vulgar fractions like ½.
-   - **`optional: true`** dims the row and adds an "optional" tag.
+   - **`optional: true`** softens the ingredient name and adds an "optional" tag.
    - **Timers** are in seconds; use `null` for active hands-on steps with no waiting.
    - **Plain text only** in every string — the template escapes HTML, so markup shows literally.
    - Keep the `description` in the end user's voice — what the dish is, not marketing fluff.

@@ -193,21 +193,30 @@ Status colors break the "coral + aqua never together" rule because they have sem
 
 ### Verified contrast ratios
 
+WCAG 2.x relative-luminance formula. AA needs 4.5:1 for normal text, 3:1 for large text (≥24px, or ≥18.66px bold) and UI components.
+
 | Foreground | Background | Ratio | WCAG |
 |---|---|---|---|
-| `--teal-900` (`#0a3d3a`) | `--teal-200` (Pearl) | 9.5:1 | AAA |
-| `--teal-900` | `--cream` | 9.2:1 | AAA |
-| `--teal-900` | `--teal-100` (Mint Whisper) | 8.8:1 | AAA |
-| `--coral-500` (`#ff6b47`) | `--teal-200` | 4.8:1 | AA |
-| `--coral-500` | `--cream` | 4.5:1 | AA (large text only for body) |
-| `--cream` | `--teal-950` | 12.1:1 | AAA |
+| `--teal-900` (`#0a3d3a`) | `--teal-200` (Pearl) | 10.7:1 | AAA |
+| `--teal-900` | `--cream` | 11.3:1 | AAA |
+| `--teal-900` | `--teal-100` (Mint Whisper) | 11.8:1 | AAA |
+| `--cream` | `--teal-950` | 12.0:1 | AAA |
+| `--coral-500` (`#ff6b47`) | `--teal-200` | 2.5:1 | **Fail** — not even large text |
+| `--coral-500` | `--cream` | 2.6:1 | **Fail** — not even large text |
+| `--coral-500` | `--teal-900` | 4.3:1 | AA large text only |
+| `--coral-500` | `--teal-950` | 4.5:1 | AA |
+| `#ffffff` | `--coral-500` | 2.8:1 | **Fail** |
+| `--teal-900` | `--coral-500` | 4.3:1 | AA large text only |
+| `#c4401f` (text-safe coral) | `--cream` | 4.8:1 | AA |
+| `#c4401f` (text-safe coral) | `--teal-200` | 4.6:1 | AA |
 
 ### Best practices
 
 1. Don't rely on color alone for status — pair with icon/text/border.
 2. Visible focus indicators required at ≥3:1 contrast.
 3. Test live with a contrast checker — variables drift over time.
-4. Coral on cream is borderline for body text — use it for CTAs and large display only, not paragraphs.
+4. `--coral-500` fails as text on every light surface, at any size. On light themes use it only for fills and ornaments that carry no text meaning (logo dot, list dots, borders, arc shapes). When text must read as coral on a light surface, use `#c4401f`. Coral text is fine on `--teal-950`, and on `--teal-900` at large sizes only.
+5. Text on a coral fill: white fails (2.8:1); `--teal-900` passes only at large sizes (4.3:1).
 
 ---
 

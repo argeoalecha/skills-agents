@@ -16,8 +16,8 @@ The four-color core is constant across all five themes. Role and weight vary by 
 | `--teal-900` | `#0a3d3a` | Deep Teal | Anchor — primary text, deep brand surfaces |
 | `--teal-800` | `#1a4d47` | Forest Green | Mid-dark surfaces |
 | `--teal-700` | `#1C5753` | Medium Teal | Secondary text on light, dark cards |
-| `--teal-600` | `#1E6E66` | Ocean | Hover, secondary button |
-| `--teal-500` | `#25A497` | Aqua | Primary aqua — links, focus, technical accent |
+| `--teal-600` | `#1E6E66` | Ocean | Teal button fill (white 6.0:1), secondary button |
+| `--teal-500` | `#25A497` | Aqua | Primary aqua — icons, borders, technical accent; never behind text (white 3.1:1) |
 | `--teal-400` | `#A1E4DB` | Mint | Borders, soft surfaces |
 | `--teal-300` | `#d8ece8` | — | Subtle dividers |
 | `--teal-200` | `#e8f4f1` | Pearl | Soft cards, highlights |
@@ -30,7 +30,7 @@ The four-color core is constant across all five themes. Role and weight vary by 
 | `--coral-700` | `#7d2d15` | Deep Coral | Coral text on warm bg |
 | `--coral-600` | `#e55a38` | Deep Coral | Fills only, never behind text (white 3.6:1, teal-950 3.6:1); not the CTA hover |
 | `--coral-500` | `#ff6b47` | Vibrant Coral | Primary CTA in warm themes |
-| `--coral-400` | `#ff8f73` | Warm Coral | Light coral accent |
+| `--coral-400` | `#ff8f73` | Warm Coral | Coral CTA hover (teal-950 label 5.8:1), light coral accent |
 | `--coral-300` | `#ffb5a0` | Soft Peach | Subtle highlight |
 | `--coral-200` | `#fff5f2` | Warm Cream | Tinted backgrounds, warm cards |
 

@@ -26,6 +26,7 @@ This is the **asset and rules layer** — tokens, JSONs, logo SVG, ui_kits, auth
 | Pick a theme variant, compose a logo + tagline, choose a layout, build a dashboard / app shell / single component | `/ui-builder` (calls into this skill for assets) |
 | Build a deployable company website (artifact → Next.js + Supabase + RLS + DPA + security) | `/company-site` (calls into this skill for theme JSON + logo SVG) |
 | `/login` route with verification tests | `/auth-page-scaffold` (uses `auth-pages/` here as a starting template) |
+| Branded interactive recipe / menu page for a dish | `/hayah-menu-builder` (fixed Coral-variant template; its `:root` tokens mirror `hayah-coral.json` — re-sync it when that JSON changes) |
 
 **Asset granularity reference:**
 
@@ -111,7 +112,7 @@ Each JSON contains: `colors`, `typography` (with `googleFontsUrl` and full scale
 ## Color System
 
 **Dark Teals** — Dark Forest `#0F3836` · Deep Teal `#0a3d3a` · Forest Green `#1a4d47` · Medium Teal `#1C5753`
-**Coral** — Vibrant `#ff6b47` · Warm `#ff8f73` · Soft Peach `#ffb5a0` · Hover `#e55a38`
+**Coral** — Vibrant `#ff6b47` · Warm `#ff8f73` · Soft Peach `#ffb5a0` · Deep `#e55a38` (fills only)
 **Accents** — Aqua `#25A497` · Ocean `#1E6E66` · Mint `#A1E4DB` · Sage `#7a9b96`
 **Backgrounds** — Cream `#faf7f5` · Pearl `#e8f4f1` · Mint Whisper `#F3FFF9`
 
@@ -201,8 +202,8 @@ Soft, teal-tinted — never harsh black:
 
 ## Hover & Press States
 
-- **Coral primary button:** hover → `#e55a38`. No size change. Shadow strengthens.
-- **Teal primary button:** hover → `#1E6E66`.
+- **Coral primary button:** label `#0F3836` (`--fg-on-coral`, 4.5:1 — white is 2.8:1 and fails AA). Hover → `#ff8f73` (lightens; darkening to `#e55a38` fails with teal text). No size change. Shadow strengthens.
+- **Teal primary button:** fill `#1E6E66` with white label (6.0:1; aqua `#25A497` with white is 3.1:1 and fails AA). Hover → `#1C5753`. Aqua stays for icons, borders and accents.
 - **Secondary button:** hover fills `rgba(37,164,151,0.1)` or inverts to dark fill.
 - **Link:** hover swaps teal `#1E6E66` ↔ coral `#ff6b47` (direction depends on theme).
 - **Card:** hover lifts shadow `--shadow-sm` → `--shadow-md`. **Never scale or tilt.**

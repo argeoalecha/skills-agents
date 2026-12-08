@@ -18,8 +18,8 @@
   --teal-900: #0a3d3a;          /* Anchor — primary text, deep brand */
   --teal-800: #1a4d47;
   --teal-700: #1C5753;          /* Secondary text on light, card-dark */
-  --teal-600: #1E6E66;          /* Hover, secondary button */
-  --teal-500: #25A497;          /* Primary aqua — links, focus, accents */
+  --teal-600: #1E6E66;          /* Teal button fill (white 6.0:1), secondary button */
+  --teal-500: #25A497;          /* Primary aqua — icons, borders, accents; never behind text (white 3.1:1) */
   --teal-400: #A1E4DB;          /* Light teal — borders, soft surfaces */
   --teal-300: #d8ece8;
   --teal-200: #e8f4f1;          /* Pearl — soft cards, highlights */
@@ -27,9 +27,9 @@
 
   /* Coral — accent / energy */
   --coral-700: #7d2d15;         /* Deep coral text on warm bg */
-  --coral-600: #e55a38;         /* Hover */
+  --coral-600: #e55a38;         /* Deep coral — not a CTA hover: text on it fails AA */
   --coral-500: #ff6b47;         /* Primary accent — CTAs in warm themes */
-  --coral-400: #ff8f73;         /* Light coral */
+  --coral-400: #ff8f73;         /* Light coral — coral CTA hover */
   --coral-300: #ffb5a0;         /* Subtle */
   --coral-200: #fff5f2;         /* Warm cream tint */
 
@@ -46,6 +46,7 @@
   --fg-3: var(--muted);         /* Muted / caption */
   --fg-on-dark: var(--cream);
   --fg-on-accent: var(--white);
+  --fg-on-coral: var(--teal-950);
 
   /* Semantic background */
   --bg-page: var(--cream);
@@ -161,7 +162,7 @@
   --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
   --bg-page: var(--cream);
   --primary: var(--coral-500);
-  --on-primary: var(--white);
+  --on-primary: var(--teal-950);
 }
 
 /* Coral — Fraunces + Outfit, warm-led */
@@ -170,7 +171,7 @@
   --font-body: "Outfit", system-ui, sans-serif;
   --bg-page: var(--cream);
   --primary: var(--coral-500);
-  --on-primary: var(--white);
+  --on-primary: var(--teal-950);
   --t-hero-size: 76px;
   --t-hero-weight: 700;
   --t-h2-weight: 700;
@@ -201,7 +202,7 @@
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-body: "Geist", system-ui, sans-serif;
   --bg-page: var(--cream);
-  --primary: var(--teal-500);
+  --primary: var(--teal-600);
   --on-primary: var(--white);
   --t-hero-size: 80px;
   --t-hero-lh: 1.0;
@@ -261,7 +262,7 @@
   --fg-2: var(--teal-400);
   --fg-3: var(--muted);
   --primary: var(--coral-500);
-  --on-primary: var(--white);
+  --on-primary: var(--teal-950);
   --border-1: rgba(161, 228, 219, 0.15);
   --border-2: rgba(161, 228, 219, 0.4);
   --t-hero-size: 80px;

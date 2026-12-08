@@ -20,15 +20,15 @@
   .btn-primary {
     font-family: var(--font-body); font-weight: 600; font-size: 15px;
     padding: 14px 28px; border-radius: var(--r-md); border: none; cursor: pointer;
-    background: var(--coral-500); color: #fff;
+    background: var(--coral-500); color: var(--fg-on-coral);
     box-shadow: var(--shadow-coral);
     transition: background 150ms;
   }
-  .btn-primary:hover { background: var(--coral-600); }
+  .btn-primary:hover { background: var(--coral-400); }
   [data-theme="bento"] .btn-primary,
   [data-theme="midnight"] .btn-primary { background: var(--coral-500); }
-  [data-theme="editorial"] .btn-primary { background: var(--teal-950); border-radius: 0; box-shadow: none; border: 2px solid var(--teal-950); }
-  [data-theme="editorial"] .btn-primary:hover { background: var(--coral-500); border-color: var(--coral-500); }
+  [data-theme="editorial"] .btn-primary { background: var(--teal-950); color: #fff; border-radius: 0; box-shadow: none; border: 2px solid var(--teal-950); }
+  [data-theme="editorial"] .btn-primary:hover { background: var(--coral-500); border-color: var(--coral-500); color: var(--fg-on-coral); }
 
   .btn-secondary {
     font-family: var(--font-body); font-weight: 600; font-size: 15px;

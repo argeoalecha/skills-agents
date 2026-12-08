@@ -83,7 +83,7 @@
   "components": {
     "button": {
       "primary": {
-        "bg": "#0F3836", "text": "#ffffff", "hover": "#ff6b47",
+        "bg": "#0F3836", "text": "#ffffff", "hover": "#ff6b47", "hoverText": "#0F3836",
         "padding": "16px 32px", "borderRadius": "0px",
         "font": "Clash Display", "fontSize": "15px", "fontWeight": 600,
         "letterSpacing": "-0.01em", "border": "2px solid #0F3836",
@@ -97,9 +97,9 @@
         "font": "Clash Display", "fontSize": "15px", "fontWeight": 600
       },
       "accent": {
-        "bg": "#ff6b47", "text": "#ffffff",
+        "bg": "#ff6b47", "text": "#0F3836",
         "border": "2px solid #ff6b47",
-        "hover": "#e55a38",
+        "hover": "#ff8f73",
         "padding": "16px 32px", "borderRadius": "0px",
         "font": "Clash Display", "fontSize": "15px", "fontWeight": 600
       }
@@ -154,7 +154,7 @@
     },
     "badge": {
       "default": { "bg": "transparent", "text": "#0F3836", "border": "1.5px solid #0F3836", "borderRadius": "0px" },
-      "accent": { "bg": "#ff6b47", "text": "#ffffff", "borderRadius": "0px" },
+      "accent": { "bg": "#ff6b47", "text": "#0F3836", "borderRadius": "0px" },
       "subtle": { "bg": "#e8f4f1", "text": "#0F3836", "borderRadius": "0px" }
     },
     "input": {
@@ -174,7 +174,7 @@
     "features": { "bg": "#0F3836", "text": "#ffffff", "variant": "dark-block" },
     "social-proof": { "bg": "#ffffff", "borderTop": "1px solid #e8f4f1", "variant": "white" },
     "pricing": { "bg": "#faf7f5", "variant": "off-white" },
-    "cta": { "bg": "#ff6b47", "text": "#ffffff", "variant": "coral-full" },
+    "cta": { "bg": "#ff6b47", "text": "#0F3836", "variant": "coral-full" },
     "footer": { "bg": "#0F3836", "text": "#e8f4f1", "borderTop": "3px solid #ff6b47", "variant": "dark-forest" }
   },
   "spacing": {

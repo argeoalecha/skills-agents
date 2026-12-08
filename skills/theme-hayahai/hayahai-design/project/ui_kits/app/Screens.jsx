@@ -110,9 +110,9 @@ function ChatScreen() {
           }}/>
         <button onClick={send} style={{
           width: 36, height: 36, borderRadius: 10, border: "none",
-          background: "var(--coral-500)", color: "#fff", cursor: "pointer",
+          background: "var(--coral-500)", color: "var(--fg-on-coral)", cursor: "pointer",
           display: "flex", alignItems: "center", justifyContent: "center",
-        }}><Icon name="send" size={14} color="#fff"/></button>
+        }}><Icon name="send" size={14} color="#0F3836"/></button>
       </div>
     </div>
   );

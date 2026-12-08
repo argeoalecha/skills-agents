@@ -26,6 +26,7 @@ This is the **asset and rules layer** — tokens, JSONs, logo SVG, ui_kits, auth
 | Pick a theme variant, compose a logo + tagline, choose a layout, build a dashboard / app shell / single component | `/ui-builder` (calls into this skill for assets) |
 | Build a deployable company website (artifact → Next.js + Supabase + RLS + DPA + security) | `/company-site` (calls into this skill for theme JSON + logo SVG) |
 | `/login` route with verification tests | `/auth-page-scaffold` (uses `auth-pages/` here as a starting template) |
+| Branded interactive recipe / menu page for a dish | `/hayah-menu-builder` (fixed Coral-variant template; its `:root` tokens mirror `hayah-coral.json` — re-sync it when that JSON changes) |
 
 **Asset granularity reference:**
 

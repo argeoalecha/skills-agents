@@ -9,14 +9,14 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --teal:#0a3d3a;        /* dark forest teal */
-    --aqua:#1a6b63;        /* aqua green */
-    --coral:#ff6b47;       /* vibrant coral */
-    --coral-deep:#e0492b;
-    --mint:#7fd1bf;        /* fresh mint */
-    --mint-deep:#3d8c7c;
-    --cream:#f5efe4;       /* page bg */
-    --card:#fbf8f1;
+    --teal:#0a3d3a;
+    --ocean:#1E6E66;
+    --coral:#ff6b47;
+    --coral-deep:#e55a38;
+    --coral-ink:#c4401f;
+    --mint:#A1E4DB;
+    --cream:#faf7f5;
+    --card:#ffffff;
     --ink:#0a3d3a;
     --ink-soft:#5d6b66;
     --line:#dfd6c4;
@@ -51,9 +51,8 @@
     color:#faf7f5;letter-spacing:-.4px;line-height:1}
   .logo-word .sep{color:#A1E4DB}
   .logo-word .ai{color:#ff6b47;font-style:italic}
-  .logo .tag{font-family:var(--mono);font-size:9px;letter-spacing:.16em;
+  .logo .tagline{font-family:var(--mono);font-size:9px;letter-spacing:.16em;
     text-transform:lowercase;color:rgba(250,247,245,.5);
-    border:none;padding:0;border-radius:0;
     width:100%;text-align:justify;text-align-last:justify}
   .brandbar .badge{font-family:var(--mono);font-size:10px;letter-spacing:.16em;
     text-transform:uppercase;color:var(--mint);border:1px solid rgba(161,228,219,.35);
@@ -62,14 +61,14 @@
   /* ---------- HERO ---------- */
   header.hero{padding:40px 0 26px}
   .kicker{font-family:var(--mono);text-transform:uppercase;letter-spacing:.26em;
-    font-size:11px;font-weight:600;color:var(--coral-deep);margin-bottom:16px}
+    font-size:11px;font-weight:600;color:var(--coral-ink);margin-bottom:16px}
   h1{font-family:var(--display);font-weight:700;font-size:clamp(38px,7vw,60px);
     line-height:1.04;color:var(--teal);letter-spacing:-.8px}
-  h1 .sub{display:block;font-style:italic;font-weight:500;color:var(--aqua);
+  h1 .sub{display:block;font-style:italic;font-weight:500;color:var(--ocean);
     font-size:.62em;margin-top:8px;letter-spacing:0}
   .desc{max-width:560px;margin:20px 0 0;color:var(--ink-soft);font-size:17px}
   .allergen{display:inline-block;margin-top:18px;font-family:var(--mono);font-size:10px;
-    letter-spacing:.12em;text-transform:uppercase;color:var(--coral-deep);
+    letter-spacing:.12em;text-transform:uppercase;color:var(--coral-ink);
     border:1px solid var(--coral);border-radius:999px;padding:5px 14px}
 
   /* ---------- META ---------- */
@@ -80,7 +79,7 @@
   .meta div:last-child{border-right:none}
   .meta .lab{font-family:var(--mono);font-size:10px;letter-spacing:.18em;
     text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
-  .meta .val{font-family:var(--display);font-size:24px;color:var(--coral-deep)}
+  .meta .val{font-family:var(--display);font-size:24px;color:var(--coral-ink)}
   .meta .val .u{font-family:var(--body);font-size:13px;color:var(--ink-soft)}
 
   /* ---------- SERVINGS ---------- */
@@ -93,9 +92,9 @@
   .stepper button{width:42px;height:42px;border-radius:50%;border:none;cursor:pointer;
     background:var(--coral);color:#fff;font-size:23px;line-height:1;
     display:flex;align-items:center;justify-content:center;
-    transition:transform .12s ease,background .2s ease}
+    transition:background .15s ease}
   .stepper button:hover{background:var(--coral-deep)}
-  .stepper button:active{transform:scale(.9)}
+  .stepper button:active{filter:brightness(.94)}
   .stepper button:disabled{background:var(--line);cursor:not-allowed}
   .stepper .count{font-family:var(--display);font-size:32px;min-width:48px;
     text-align:center;color:var(--teal)}
@@ -104,7 +103,7 @@
 
   /* ---------- SECTION TITLES ---------- */
   .sec-title{font-family:var(--mono);text-transform:uppercase;letter-spacing:.2em;
-    font-size:13px;font-weight:600;color:var(--coral-deep);
+    font-size:13px;font-weight:600;color:var(--coral-ink);
     display:flex;align-items:center;gap:14px;margin:8px 0 22px}
   .sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
 
@@ -114,10 +113,10 @@
     border-bottom:1px dotted var(--line)}
   .ingredients li.optional{opacity:.66}
   .amt{font-family:var(--mono);font-variant-numeric:tabular-nums;
-    color:var(--coral-deep);font-weight:600;min-width:96px;font-size:15px}
+    color:var(--coral-ink);font-weight:600;min-width:96px;font-size:15px}
   .nm{flex:1;color:var(--ink)}
   .tag{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;
-    color:var(--mint-deep);align-self:center;border:1px solid var(--mint);
+    color:var(--ocean);align-self:center;border:1px solid var(--mint);
     border-radius:4px;padding:2px 6px}
 
   /* ---------- STEPS ---------- */
@@ -136,8 +135,8 @@
     color:var(--teal);flex:1;letter-spacing:-.3px}
   .check{width:27px;height:27px;border-radius:50%;border:2px solid var(--line);
     background:transparent;cursor:pointer;flex:0 0 27px;position:relative;transition:all .2s ease}
-  .check:hover{border-color:var(--mint-deep)}
-  .step.done .check{background:var(--mint-deep);border-color:var(--mint-deep)}
+  .check:hover{border-color:var(--ocean)}
+  .step.done .check{background:var(--ocean);border-color:var(--ocean)}
   .check::after{content:"";position:absolute;left:8px;top:3px;width:6px;height:12px;
     border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .2s ease}
   .step.done .check::after{transform:rotate(45deg) scale(1)}
@@ -150,18 +149,18 @@
     text-transform:uppercase;color:var(--ink-soft)}
   .timer .time{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:20px;
     font-weight:600;color:var(--teal);min-width:64px}
-  .timer.running .time{color:var(--coral-deep)}
-  .timer.fin .time{color:var(--mint-deep)}
+  .timer.running .time{color:var(--coral-ink)}
+  .timer.fin .time{color:var(--ocean)}
   .timer button{border:none;background:var(--teal);color:var(--cream);cursor:pointer;
     font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
     padding:7px 12px;border-radius:7px;transition:background .2s}
-  .timer button:hover{background:var(--coral-deep)}
+  .timer button:hover{background:var(--ocean)}
 
   /* ---------- NOTES ---------- */
   .notes{background:var(--card);border-left:4px solid var(--coral);
     border-radius:0 14px 14px 0;padding:22px 26px;margin-top:8px;box-shadow:0 4px 16px var(--shadow)}
   .notes h3{font-family:var(--mono);text-transform:uppercase;letter-spacing:.16em;
-    font-size:12px;color:var(--coral-deep);margin-bottom:14px}
+    font-size:12px;color:var(--coral-ink);margin-bottom:14px}
   .notes ul{list-style:none}
   .notes li{padding:6px 0;color:var(--ink-soft);font-size:15px;position:relative;padding-left:20px}
   .notes li::before{content:"";position:absolute;left:0;top:14px;width:8px;height:8px;
@@ -179,7 +178,7 @@
     .brandbar .badge{display:none}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
-  :focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+  :focus-visible{outline:3px solid var(--ocean);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -195,7 +194,7 @@
         </svg>
         <div class="logo-word">hayah<span class="sep">-</span><span class="ai">ai</span></div>
       </div>
-      <div class="tag">lifestyle cooking</div>
+      <div class="tagline">lifestyle cooking</div>
     </div>
     <span class="badge">Kitchen Edition</span>
   </div>
@@ -241,8 +240,8 @@
    ============================================================ */
 const DATA = {
   "title": "Fresh Tomato & Herb Spaghetti",
-  "subtitle": "Quezo de Bola",
-  "description": "Spaghetti with a homemade sauce of fresh tomatoes, mushrooms, olives and herbs in extra virgin olive oil, finished with grated quezo de bola.",
+  "subtitle": "Queso de Bola",
+  "description": "Spaghetti with a homemade sauce of fresh tomatoes, mushrooms, olives and herbs in extra virgin olive oil, finished with grated queso de bola.",
   "allergen": "Contains seafood essence",
   "prep": 15,
   "cook": 35,
@@ -324,7 +323,7 @@ const DATA = {
     [
       60,
       "g",
-      "quezo de bola, finely grated",
+      "queso de bola, finely grated",
       false
     ],
     [
@@ -368,12 +367,12 @@ const DATA = {
     ],
     [
       "Finish and serve",
-      "Off heat, fold in the basil. Plate in a twirled mound, shower with grated quezo de bola, scatter breadcrumbs for a golden crust. Serve with garlic toast.",
+      "Off heat, fold in the basil. Plate in a twirled mound, shower with grated queso de bola, scatter breadcrumbs for a golden crust. Serve with garlic toast.",
       null
     ]
   ],
   "notes": [
-    "Quezo de bola is saltier than parmesan — taste before adding extra salt.",
+    "Queso de bola is saltier than parmesan — taste before adding extra salt.",
     "Blanch and peel fresh tomatoes for a smoother sauce, or leave it rustic.",
     "Patis (½–1 tsp) substitutes cleanly for the anchovies.",
     "Three things make it taste like a restaurant: hard-brown the mushrooms, dissolve the anchovy into the oil, finish the pasta in the sauce with starchy water."
@@ -456,8 +455,14 @@ if(DATA.notes && DATA.notes.length){
 
 /* TIMERS */
 let actx;
+function unlockAudio(){
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended') actx.resume();
+  }catch(e){}
+}
 function beep(){
-  actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+  if(!actx) return;
   [0,0.18,0.36].forEach(d=>{
     const o=actx.createOscillator(),g=actx.createGain();
     o.frequency.value=880;o.connect(g);g.connect(actx.destination);
@@ -469,17 +474,19 @@ function beep(){
   });
 }
 function setupTimer(t){
-  const full=+t.dataset.secs;let remaining=full,id=null;
+  const full=+t.dataset.secs;let remaining=full,endAt=0,id=null;
   const disp=t.querySelector('.time'),toggle=t.querySelector('.t-toggle'),reset=t.querySelector('.t-reset');
+  const left=()=>Math.max(0,Math.ceil((endAt-Date.now())/1000));
   function tick(){
-    remaining--;disp.textContent=fmtClock(remaining);
+    remaining=left();disp.textContent=fmtClock(remaining);
     if(remaining<=0){clearInterval(id);id=null;t.classList.remove('running');t.classList.add('fin');
       toggle.textContent='Done';toggle.disabled=true;disp.textContent='Done ✓';try{beep();}catch(e){}}
   }
   toggle.addEventListener('click',()=>{
-    if(id){clearInterval(id);id=null;t.classList.remove('running');toggle.textContent='Resume';}
-    else{id=setInterval(tick,1000);t.classList.add('running');toggle.textContent='Pause';}
+    if(id){clearInterval(id);id=null;remaining=left();t.classList.remove('running');toggle.textContent='Resume';}
+    else{unlockAudio();endAt=Date.now()+remaining*1000;id=setInterval(tick,250);t.classList.add('running');toggle.textContent='Pause';}
   });
+  document.addEventListener('visibilitychange',()=>{if(id&&!document.hidden) tick();});
   reset.addEventListener('click',()=>{clearInterval(id);id=null;remaining=full;
     t.classList.remove('running','fin');disp.textContent=fmtClock(full);toggle.textContent='Start';toggle.disabled=false;});
 }

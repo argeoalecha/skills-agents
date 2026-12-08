@@ -17,7 +17,7 @@
       "accent": "#25A497",
       "accentHover": "#1E6E66",
       "cta": "#ff6b47",
-      "ctaHover": "#e55a38"
+      "ctaHover": "#ff8f73"
     },
     "interactive": {
       "link": "#1E6E66",
@@ -44,7 +44,8 @@
       "muted": "#7a9b96",
       "onDark": "#faf7f5",
       "onDarkMuted": "#A1E4DB",
-      "onAccent": "#ffffff"
+      "onAccent": "#ffffff",
+      "onCoral": "#0F3836"
     },
     "border": {
       "default": "rgba(161, 228, 219, 0.4)",
@@ -102,7 +103,7 @@
         "notes": "Teal primary in app chrome — coral is reserved for the rare conversion moment (upgrade, publish)"
       },
       "cta": {
-        "bg": "#ff6b47", "text": "#ffffff", "hover": "#e55a38",
+        "bg": "#ff6b47", "text": "#0F3836", "hover": "#ff8f73",
         "padding": "8px 16px", "borderRadius": "8px",
         "font": "Geist", "fontSize": "13px", "fontWeight": 600,
         "boxShadow": "0 2px 8px rgba(255, 107, 71, 0.3)",

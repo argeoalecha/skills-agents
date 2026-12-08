@@ -28,7 +28,7 @@ The four-color core is constant across all five themes. Role and weight vary by 
 | Var | Hex | Name | Usage |
 |---|---|---|---|
 | `--coral-700` | `#7d2d15` | Deep Coral | Coral text on warm bg |
-| `--coral-600` | `#e55a38` | Coral Hover | Primary coral button hover |
+| `--coral-600` | `#e55a38` | Deep Coral | Fills only, never behind text (white 3.6:1, teal-950 3.6:1); not the CTA hover |
 | `--coral-500` | `#ff6b47` | Vibrant Coral | Primary CTA in warm themes |
 | `--coral-400` | `#ff8f73` | Warm Coral | Light coral accent |
 | `--coral-300` | `#ffb5a0` | Soft Peach | Subtle highlight |
@@ -55,7 +55,8 @@ Use these in components — they auto-flip per `[data-theme]`.
 | `--fg-2` | `--teal-700` | Secondary text |
 | `--fg-3` | `--muted` | Muted / caption |
 | `--fg-on-dark` | `--cream` | Text on dark surfaces |
-| `--fg-on-accent` | `--white` | Text on coral / aqua CTAs |
+| `--fg-on-accent` | `--white` | Text on teal / aqua fills |
+| `--fg-on-coral` | `--teal-950` | Text on coral fills: CTAs, badges, coral cards (4.5:1) |
 | `--bg-page` | `--cream` | Page background (overridden in Editorial → white, Midnight → teal-950) |
 | `--bg-card` | `--white` | Default card surface |
 | `--bg-card-soft` | `--teal-200` | Mint-tinted card |
@@ -154,7 +155,7 @@ background: radial-gradient(ellipse 100% 80% at 50% -20%, rgba(37,164,151,0.15) 
 
 | Element | Default | Hover | Press |
 |---|---|---|---|
-| Coral primary button | `--coral-500` | `--coral-600` (`#e55a38`) | darken ~6%, 50ms |
+| Coral primary button | `--coral-500`, `--fg-on-coral` text | `--coral-400` (`#ff8f73`) | lighten, 50ms — darkening fails AA with teal text |
 | Teal primary button | `--teal-700` or `--teal-500` | `--teal-600` (`#1E6E66`) | darken ~6% |
 | Secondary button | transparent + `--teal-500` text | `rgba(37,164,151,0.1)` fill | darken ~6% |
 | Link | `--teal-600` | `--coral-500` (or reversed in Coral theme) | — |
@@ -216,7 +217,7 @@ WCAG 2.x relative-luminance formula. AA needs 4.5:1 for normal text, 3:1 for lar
 2. Visible focus indicators required at ≥3:1 contrast.
 3. Test live with a contrast checker — variables drift over time.
 4. `--coral-500` fails as text on every light surface, at any size. On light themes use it only for fills and ornaments that carry no text meaning (logo dot, list dots, borders, arc shapes). When text must read as coral on a light surface, use `#c4401f`. Coral text is fine on `--teal-950`, and on `--teal-900` at large sizes only.
-5. Text on a coral fill: white fails (2.8:1); `--teal-900` passes only at large sizes (4.3:1).
+5. Text on a coral fill is `--fg-on-coral` (`--teal-950`, 4.5:1), at full opacity — any opacity below 1 drops it under 4.5:1. White fails (2.8:1); `--teal-900` passes only at large sizes (4.3:1). Coral hovers lighten to `--coral-400` (5.8:1), never darken.
 
 ---
 

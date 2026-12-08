@@ -27,9 +27,9 @@
 
   /* Coral — accent / energy */
   --coral-700: #7d2d15;         /* Deep coral text on warm bg */
-  --coral-600: #e55a38;         /* Hover */
+  --coral-600: #e55a38;         /* Deep coral — not a CTA hover: text on it fails AA */
   --coral-500: #ff6b47;         /* Primary accent — CTAs in warm themes */
-  --coral-400: #ff8f73;         /* Light coral */
+  --coral-400: #ff8f73;         /* Light coral — coral CTA hover */
   --coral-300: #ffb5a0;         /* Subtle */
   --coral-200: #fff5f2;         /* Warm cream tint */
 
@@ -46,6 +46,7 @@
   --fg-3: var(--muted);         /* Muted / caption */
   --fg-on-dark: var(--cream);
   --fg-on-accent: var(--white);
+  --fg-on-coral: var(--teal-950);
 
   /* Semantic background */
   --bg-page: var(--cream);
@@ -161,7 +162,7 @@
   --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
   --bg-page: var(--cream);
   --primary: var(--coral-500);
-  --on-primary: var(--white);
+  --on-primary: var(--teal-950);
 }
 
 /* Coral — Fraunces + Outfit, warm-led */
@@ -170,7 +171,7 @@
   --font-body: "Outfit", system-ui, sans-serif;
   --bg-page: var(--cream);
   --primary: var(--coral-500);
-  --on-primary: var(--white);
+  --on-primary: var(--teal-950);
   --t-hero-size: 76px;
   --t-hero-weight: 700;
   --t-h2-weight: 700;
@@ -261,7 +262,7 @@
   --fg-2: var(--teal-400);
   --fg-3: var(--muted);
   --primary: var(--coral-500);
-  --on-primary: var(--white);
+  --on-primary: var(--teal-950);
   --border-1: rgba(161, 228, 219, 0.15);
   --border-2: rgba(161, 228, 219, 0.4);
   --t-hero-size: 80px;

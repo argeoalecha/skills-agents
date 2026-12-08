@@ -46,6 +46,7 @@
       "muted": "#7a9b96",
       "onLight": "#0a3d3a",
       "onAccent": "#ffffff",
+      "onCoral": "#0F3836",
       "dimmed": "rgba(250, 247, 245, 0.6)"
     },
     "border": {
@@ -86,7 +87,7 @@
   "components": {
     "button": {
       "primary": {
-        "bg": "#ff6b47", "text": "#ffffff", "hover": "#e55a38",
+        "bg": "#ff6b47", "text": "#0F3836", "hover": "#ff8f73",
         "padding": "14px 28px", "borderRadius": "10px",
         "font": "Geist", "fontSize": "15px", "fontWeight": 600,
         "boxShadow": "0 4px 20px rgba(255, 107, 71, 0.4)"

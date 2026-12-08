@@ -40,7 +40,8 @@
       "secondary": "#1C5753",
       "muted": "#7a9b96",
       "onDark": "#faf7f5",
-      "onAccent": "#ffffff"
+      "onAccent": "#ffffff",
+      "onCoral": "#0F3836"
     },
     "border": {
       "default": "#A1E4DB",
@@ -75,7 +76,7 @@
   "components": {
     "button": {
       "primary": {
-        "bg": "#ff6b47", "text": "#ffffff", "hover": "#e55a38",
+        "bg": "#ff6b47", "text": "#0F3836", "hover": "#ff8f73",
         "padding": "14px 28px", "borderRadius": "10px",
         "font": "Plus Jakarta Sans", "fontSize": "15px", "fontWeight": 600,
         "boxShadow": "0 4px 14px rgba(255, 107, 71, 0.35)"

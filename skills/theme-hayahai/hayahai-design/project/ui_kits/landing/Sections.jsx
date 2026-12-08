@@ -27,7 +27,7 @@ function CTA({ theme }) {
           Pick a theme, drop in the CSS, and ship.
         </p>
         <div style={{ marginTop: 32, display: "flex", gap: 12, justifyContent: "center" }}>
-          <button className="btn-primary" style={{ background: isCoral ? "#0a3d3a" : "#ff6b47", boxShadow: isCoral ? "0 4px 16px rgba(10,61,58,0.3)" : undefined }}>Get started →</button>
+          <button className="btn-primary" style={{ background: isCoral ? "#0a3d3a" : "#ff6b47", color: isCoral ? "#faf7f5" : "#0F3836", boxShadow: isCoral ? "0 4px 16px rgba(10,61,58,0.3)" : undefined }}>Get started →</button>
           <button className="btn-secondary" style={{ borderColor: "rgba(255,255,255,0.4)", color: "#faf7f5" }}>Read the docs</button>
         </div>
       </div>

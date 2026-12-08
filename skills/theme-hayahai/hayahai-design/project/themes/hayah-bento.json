@@ -52,6 +52,7 @@
       "onDark": "#faf7f5",
       "onTeal": "#faf7f5",
       "onAccent": "#ffffff",
+      "onCoral": "#0F3836",
       "aqua": "#25A497"
     },
     "border": {
@@ -96,7 +97,7 @@
         "boxShadow": "0 4px 16px rgba(37, 164, 151, 0.35)"
       },
       "primaryDark": {
-        "bg": "#ff6b47", "text": "#ffffff", "hover": "#e55a38",
+        "bg": "#ff6b47", "text": "#0F3836", "hover": "#ff8f73",
         "padding": "14px 28px", "borderRadius": "12px",
         "font": "Space Grotesk", "fontSize": "15px", "fontWeight": 600,
         "boxShadow": "0 4px 16px rgba(255, 107, 71, 0.35)"
@@ -134,7 +135,7 @@
         },
         "highlight": {
           "gridArea": "1 col, 1 row",
-          "bg": "#ff6b47", "text": "#ffffff",
+          "bg": "#ff6b47", "text": "#0F3836",
           "borderRadius": "20px", "padding": "28px"
         },
         "glass": {

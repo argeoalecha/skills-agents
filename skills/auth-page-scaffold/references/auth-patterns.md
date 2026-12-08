@@ -642,7 +642,7 @@ export default function LoginPage() {
         <div className="flex items-center gap-2.5">
           <div className="w-9 h-9 bg-[#ff6b47] rounded-[10px] flex items-center justify-center">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M4 3v14M16 3v14M4 10h12" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M4 3v14M16 3v14M4 10h12" stroke="#0F3836" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
           <span className="font-serif text-[22px] text-[#faf7f5]">Hayah-AI</span>
@@ -742,7 +742,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex w-full items-center justify-center gap-2 h-[52px] bg-[#ff6b47] hover:bg-[#e85730] disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-base rounded-[10px] shadow-[0_4px_16px_rgba(255,107,71,0.35)] hover:shadow-[0_6px_20px_rgba(255,107,71,0.45)] transition"
+              className="flex w-full items-center justify-center gap-2 h-[52px] bg-[#ff6b47] hover:bg-[#ff8f73] disabled:opacity-60 disabled:cursor-not-allowed text-[#0F3836] font-bold text-base rounded-[10px] shadow-[0_4px_16px_rgba(255,107,71,0.35)] hover:shadow-[0_6px_20px_rgba(255,107,71,0.45)] transition"
             >
               {isSubmitting ? 'Signing in...' : <><span>Sign in</span><ArrowRight size={16} /></>}
             </button>
@@ -816,7 +816,7 @@ export default function SignupPage() {
         <div className="flex items-center gap-2.5">
           <div className="w-9 h-9 bg-[#ff6b47] rounded-[10px] flex items-center justify-center">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M4 3v14M16 3v14M4 10h12" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M4 3v14M16 3v14M4 10h12" stroke="#0F3836" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
           <span className="font-serif text-[22px] text-[#faf7f5]">Hayah-AI</span>
@@ -927,7 +927,7 @@ export default function SignupPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex w-full items-center justify-center gap-2 h-[52px] bg-[#ff6b47] hover:bg-[#e85730] disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-base rounded-[10px] shadow-[0_4px_16px_rgba(255,107,71,0.35)] hover:shadow-[0_6px_20px_rgba(255,107,71,0.45)] transition"
+              className="flex w-full items-center justify-center gap-2 h-[52px] bg-[#ff6b47] hover:bg-[#ff8f73] disabled:opacity-60 disabled:cursor-not-allowed text-[#0F3836] font-bold text-base rounded-[10px] shadow-[0_4px_16px_rgba(255,107,71,0.35)] hover:shadow-[0_6px_20px_rgba(255,107,71,0.45)] transition"
             >
               {isSubmitting ? 'Creating account...' : <><span>Create account</span><ArrowRight size={16} /></>}
             </button>

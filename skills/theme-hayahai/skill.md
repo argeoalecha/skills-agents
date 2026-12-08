@@ -112,7 +112,7 @@ Each JSON contains: `colors`, `typography` (with `googleFontsUrl` and full scale
 ## Color System
 
 **Dark Teals** — Dark Forest `#0F3836` · Deep Teal `#0a3d3a` · Forest Green `#1a4d47` · Medium Teal `#1C5753`
-**Coral** — Vibrant `#ff6b47` · Warm `#ff8f73` · Soft Peach `#ffb5a0` · Hover `#e55a38`
+**Coral** — Vibrant `#ff6b47` · Warm `#ff8f73` · Soft Peach `#ffb5a0` · Deep `#e55a38` (fills only)
 **Accents** — Aqua `#25A497` · Ocean `#1E6E66` · Mint `#A1E4DB` · Sage `#7a9b96`
 **Backgrounds** — Cream `#faf7f5` · Pearl `#e8f4f1` · Mint Whisper `#F3FFF9`
 
@@ -202,7 +202,7 @@ Soft, teal-tinted — never harsh black:
 
 ## Hover & Press States
 
-- **Coral primary button:** hover → `#e55a38`. No size change. Shadow strengthens.
+- **Coral primary button:** label `#0F3836` (`--fg-on-coral`, 4.5:1 — white is 2.8:1 and fails AA). Hover → `#ff8f73` (lightens; darkening to `#e55a38` fails with teal text). No size change. Shadow strengthens.
 - **Teal primary button:** hover → `#1E6E66`.
 - **Secondary button:** hover fills `rgba(37,164,151,0.1)` or inverts to dark fill.
 - **Link:** hover swaps teal `#1E6E66` ↔ coral `#ff6b47` (direction depends on theme).

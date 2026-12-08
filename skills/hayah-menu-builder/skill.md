@@ -81,8 +81,8 @@ Values come from `theme-hayahai/hayahai-design/project/themes/hayah-coral.json`.
 |---|---|---|
 | `--teal` | `#0a3d3a` | brand bar, headings, primary text, step numbers, timer buttons |
 | `--ocean` | `#1E6E66` | subtitle, checked state, finished timer, "optional" tag, focus ring, teal-button hover |
-| `--coral` | `#ff6b47` | logo dot, italic `ai`, stepper button fill (teal `+`/`−` glyph: 4.3:1, 3.4:1 on hover; white would be 2.8:1), allergen border, notes rule |
-| `--coral-deep` | `#e55a38` | coral-button hover (theme `primaryDark`) |
+| `--coral` | `#ff6b47` | logo dot, italic `ai`, stepper button fill (teal `+`/`−` glyph: 4.3:1, 5.4:1 on hover; white would be 2.8:1), allergen border, notes rule |
+| `--coral-light` | `#ff8f73` | coral-button hover (theme `--coral-400`; lightens so the teal glyph stays legible) |
 | `--coral-ink` | `#c4401f` | small coral text — kicker, amounts, section titles, meta values, running timer (4.8:1 on cream; brand coral is only 2.6:1, so never use it for small text) |
 | `--mint` | `#A1E4DB` | brand-bar badge and border, tag border, note bullets |
 | `--cream` | `#faf7f5` | page background |

@@ -9,8 +9,8 @@ user-invocable: true
 Entry point of the project pipeline. Turns a concept doc sitting in a freshly-created folder into a git-tracked foundation, then hands straight off to `/prd-tdd-writer` and `/plan-todo`.
 
 ```
-/basis-interrogation ── Concept Brief ──► docs/concept.md
-                                          │
+/concept-draft ── draft ──► /basis-interrogation ── reviewed brief ──► docs/concept.md
+                                          ┌────────────────────────────────┘
                                           ▼
 /project-init ── guard ─► concept check ─► skeleton + git ─► /prd-tdd-writer ─► close the loop ─► /plan-todo ─► commit
 ```
@@ -40,7 +40,7 @@ ls -A
 
 ### Find the concept doc, in this order
 
-1. `docs/concept.md` — where `/basis-interrogation` writes its Concept Brief.
+1. `docs/concept.md` — where `/concept-draft` writes its draft and `/basis-interrogation` its reviewed Concept Brief. Ignore `docs/concept-sources/`; it holds superseded originals.
 2. `concept.md`, `idea.md`, `brief.md`, `notes.md` at the root.
 3. `README.md`.
 4. Any other lone `.md`/`.txt`, or a single source file (`.py`/`.ts`/`.jsx`, etc.) the user dropped in as the seed idea.
@@ -65,8 +65,8 @@ Read the concept doc fully. Extract:
 - **User**: who, beyond "everyone".
 - **v1 scope**: at least what's in, ideally what's out.
 
-A `/basis-interrogation` brief with `Status: Ready for /project-init` passes without further checking. A brief marked `Not ready`, or any doc missing one of the three, fails. On a failure, ask one question that names the gaps: "This concept doesn't settle <gaps>. Run /basis-interrogation first (recommended), or proceed and let /prd-tdd-writer fill the gaps?"
-- **Interrogate**: invoke the `basis-interrogation` skill. When it has written `docs/concept.md`, restart Phase 1 with that brief.
+A `/basis-interrogation` brief with `Status: Ready for /project-init` passes without further checking. A brief marked `Not ready`, a `/concept-draft` draft (`Status: Drafted`, not yet reviewed and with no architecture), or any doc missing one of the three, fails. On a failure, ask one question that names the gaps: "This concept doesn't settle <gaps>. Run /basis-interrogation first (recommended), or proceed and let /prd-tdd-writer fill the gaps?" For a draft, the gap is that it hasn't been reviewed. If the concept is only a line or two, recommend `/concept-draft` instead.
+- **Interrogate**: invoke the recommended skill (`/concept-draft` is followed by `/basis-interrogation`). When `/basis-interrogation` has written `docs/concept.md`, restart Phase 1 with that brief.
 - **Proceed**: continue, and pass the gaps to `/prd-tdd-writer` in Phase 4 as the things it must ask about.
 
 A PRD built on a one-line concept is the most expensive rework in the pipeline. That's why this is the one question worth asking.

@@ -32,7 +32,7 @@ ls -A
 ```
 
 - **Stop** if cwd is `$HOME`, `~/projects-mvp`, `/Volumes/1TB_SSD/projects-mvp-ext`, or `~/.claude`. Running here would put a whole workspace under one repo. Tell the user to create the project folder and `cd` into it.
-- **Stop** if cwd is already inside a git repository. If the repo's top level is cwd and it has commits, this isn't a new project: point to `/prd-tdd-writer` (review mode) or `/audit gap`. If the top level is a parent folder, ask whether the project should really be nested there.
+- **Stop** if cwd is already inside a git repository. If the repo's top level is cwd and it has commits, this isn't a new project: point to `/prd-tdd-writer` (review mode) or `/audit gap`. If the top level is a parent folder, name that folder and tell the user to move the project outside it; don't offer to continue.
 
 ### Name
 

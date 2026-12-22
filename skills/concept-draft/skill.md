@@ -60,14 +60,16 @@ could carry concept content, not only the first match:
 
 - `docs/concept.md`, and any `concept*`, `idea*`, `brief*`, `notes*`, `README*`, spec or
   plan file
-- folders of concept-stage material, including `.docx`, `.pdf` and `.xlsx`
+- folders of concept-stage material, including `.docx`, `.pdf` and `.xlsx`; use the matching
+  document skill for formats you can't read directly
 - prototype code: read it for the workflow, fields and rules it implies
 - anything the user pasted or said in this conversation
 
 If `docs/concept.md` has a `Status: Interrogated` line, it is past this stage. Say so, and
-only redraft if the user wants to reopen it. The exception is a brief whose Review record
-says **Rework**: `/basis-interrogation` sent it back. Take the open findings as your input,
-redraft only the sections they hit, keep the Review record, and set the status back to
+only redraft if the user wants to reopen it; copy it to `docs/concept-sources/` first, since
+it holds agreed decisions. The exception is a brief whose Review record
+says **Rework**: `/basis-interrogation` sent it back. Take the open and Fixed findings as your
+input, redraft only the sections they hit, keep the Review record, and set the status back to
 `Drafted`.
 
 Then report the intake briefly, before drafting:
@@ -130,9 +132,10 @@ apply rather than padding them.
 ## Step 5: Write `docs/concept.md`
 
 The project folder usually isn't in git yet, so an overwrite can't be undone. If
-`docs/concept.md` already exists and isn't a draft or brief from this pipeline, first move it to `docs/concept-sources/` as
-`concept-original.md`, adding a number if that name is taken. Leave every other source
-file where it is.
+`docs/concept.md` already exists and didn't come from this skill or `/basis-interrogation`,
+first move it to `docs/concept-sources/concept-original.md`, adding a number if that name is
+taken. Edit an existing draft in place, keeping anything the user has confirmed. Leave every
+other source file where it is.
 
 ```markdown
 # Concept: <name>

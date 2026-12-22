@@ -38,13 +38,24 @@ makes the weakness harder to see and harder to give up.
 
 ## Starting Point
 
-Look for `docs/concept.md` in the project folder first.
+If the idea is a **feature inside an existing project**, read `docs/concept.md` for context
+only. Never review or rewrite it for a feature: interrogate the feature directly, close with
+a brief in chat, and hand it to `/feature-dev`.
 
+For a new product or project, look for `docs/concept.md` in the project folder first.
+
+- **Status `Drafted` with a Review record**: back from Rework. Check that the redraft answers
+  the open findings and carries the decisions of the Fixed ones, attack only what changed,
+  and don't reopen Refuted or Accepted findings.
 - **Status `Drafted`** (from `/concept-draft`): the normal case. Go to Role 1 and attack it.
 - **Any other concept doc**: attack it the same way. It has no provenance tags, so treat
   every claim as unverified.
-- **Status `Interrogated`**: already reviewed. If it has no Conceptual architecture section,
-  offer to go straight to Role 2; otherwise ask what the user wants reopened.
+- **Status `Interrogated`, `Not ready`**: resume from what the status and Review record say is
+  still open. Decisions in Fixed findings may not be in the text yet; apply them when you
+  write the final brief.
+- **Status `Interrogated`, `Ready`**: already reviewed. If it has no Conceptual architecture
+  section (briefs written before this skill built one), offer to go straight to Role 2 and
+  count the earlier review as Proceed; otherwise ask what the user wants reopened.
 - **No doc, only an idea**: offer `/concept-draft` first, because a written draft gives the
   review more to hit. If the user would rather go straight in, interrogate the idea
   directly: cover the concept surface (Rule 4) by questioning.
@@ -53,8 +64,11 @@ Look for `docs/concept.md` in the project folder first.
 
 Do not run the full surface on a small idea.
 
-- **Scoped feature or small tool** — 4–6 questions covering Problem, User, Scope boundary,
-  Core interaction. Close with a short brief; skip the formal file unless asked.
+- **Scoped feature** — 4–6 questions covering Problem, User, Scope boundary, Core
+  interaction. Close with a short brief in chat; no file and no architecture.
+- **Small tool** — the same questions plus Tier. In Role 2 write only Shape and Build order.
+  If it has a `docs/concept.md`, update that file, so `/project-init` can read the result;
+  otherwise skip the file unless asked.
 - **New product or project** — the full review and the architecture, written to
   `docs/concept.md`.
 
@@ -101,8 +115,10 @@ A Fatal finding can't be closed as Accepted without a cheap test attached.
 
 End the review with one, and say why:
 - **Proceed** — no open Fatal finding. Go to Role 2.
-- **Rework** — a Fatal finding is open, or the fixes changed the problem or the user. Back
-  to `/concept-draft` with the findings.
+- **Rework** — a Fatal finding is open, or the fixes changed the problem or the user. If a
+  redraft can fix it, back to `/concept-draft` with the findings. If it needs evidence the
+  user doesn't have yet, redrafting won't help: name the cheapest test and pause until the
+  user has the result.
 - **Stop** — the concept doesn't hold. Say it plainly, with the reason and what would change
   your mind. The user can overrule you; record that they did.
 
@@ -125,8 +141,8 @@ End the review with one, and say why:
    or drill into the specific gap before moving on.
 
 4. **Cover the concept surface, adaptively.** With a draft, don't re-ask what it settles and
-   your attack didn't break; probe only what is missing or weak. Don't run these as a fixed checklist read
-   top to bottom — let answers dictate what to probe next, but make sure by the end you've
+   your attack didn't break; probe only what is missing or weak. Don't run these as a fixed
+   checklist read top to bottom — let answers dictate what to probe next, but make sure by the end you've
    forced concrete answers in each area:
    - **Problem**: What specific pain, for whom, happening how often, costing what if unsolved?
    - **User**: Who exactly (not "everyone") — role, context, current workaround?
@@ -183,9 +199,12 @@ End the review with one, and say why:
 9. **Exit condition**: Continue until the user says "stop", "/stop", or asks for a
    summary — OR you judge the concept surface (Rule 4, including Foundation facts) is
    sufficiently covered and no Fatal or Major finding is still unasked, in which case give
-   the Verdict.
+   the Verdict. If the user ends it before that, give no verdict: the status is
+   `Not ready — review incomplete`, and the findings you hadn't raised yet go in the Review
+   record as Unresolved.
 
-10. **Closing deliverable**: On exit, after Role 2 if the verdict was Proceed, produce a **Concept Brief** using the template below.
+10. **Closing deliverable**: On exit, after Role 2 if the verdict was Proceed, produce a
+   **Concept Brief** using the template below.
    Use only what the user actually committed to in their answers — never invent a decision
    they didn't make. Mark anything still unresolved as `UNRESOLVED` rather than guessing;
    downstream skills need to know what's still open. Any assumption the user kept after
@@ -195,7 +214,7 @@ End the review with one, and say why:
 ## Role 2: Architectural Builder
 
 Runs only on a **Proceed** verdict, or if the user overrules another one. Skip it for a
-scoped feature or small tool.
+scoped feature; keep it to Shape and Build order for a small tool.
 
 Build the simplest structure that delivers the core flow and survives the failures the
 review found. This is a **conceptual** architecture: it says what the parts are and how they
@@ -233,13 +252,13 @@ Fix what fails. Show the user the result and get their agreement before writing 
 For a new product or project, **write the brief to a file** — this is the artifact the
 rest of the pipeline reads:
 
-- If the cwd is a project folder (not `$HOME`, not `~/projects-mvp` itself, not
-  `~/.claude`), write `docs/concept.md` there.
+- If the cwd is a project folder (not `$HOME`, `~/projects-mvp`,
+  `/Volumes/1TB_SSD/projects-mvp-ext` or `~/.claude`), write `docs/concept.md` there.
 - Otherwise propose `~/projects-mvp/<kebab-case-name>/docs/concept.md` and ask once
   where it should go; projects on the external drive live under
   `/Volumes/1TB_SSD/projects-mvp-ext/`. Create the folder, write the brief, and tell the
   user to `cd` there and run `/project-init`.
-- For a small scoped idea, output the brief in chat; only write a file if asked.
+- For a scoped feature, or a small tool with no `docs/concept.md`, output the brief in chat.
 
 **When a `/concept-draft` draft exists**, update that file in place. Keep its Conceptual
 design (after Scope), Later, Carried forward and Sources sections, corrected for what the
@@ -247,12 +266,20 @@ review changed; Core interaction is the first step of the core flow.
 Remove the provenance tags from what the user confirmed; anything still `[proposed]` or
 `[derived]` that matters moves to Accepted assumptions or Open questions. Merge its
 Assumptions table into Accepted assumptions. The finished file must read as one agreed
-concept, not a draft with comments. If the existing `docs/concept.md` is neither a
-draft nor an earlier Concept Brief, move it to `docs/concept-sources/` before writing; never overwrite it.
+concept, not a draft with comments.
+
+**Unless the verdict was Proceed or was overruled**, leave the draft's text and tags alone.
+Only set the status to `Interrogated YYYY-MM-DD · Not ready — <why>` and add the Review
+record, with the full decision for each Fixed finding, so the next pass knows what was
+decided and what is still unconfirmed.
+
+If the existing `docs/concept.md` is neither a draft nor an earlier Concept Brief, move it to
+`docs/concept-sources/` before writing; never overwrite it.
 
 Set **Status** honestly. `Ready for /project-init` means the verdict was Proceed (or the
 user overruled it, noted in Review record), Problem, User, Scope In/Out, Core interaction
-and Tier are all settled, and the Conceptual architecture is agreed. Anything less is
+and Tier are all settled, and the Conceptual architecture (in full, or the short form for
+a small tool) is agreed. Anything less is
 `Not ready`, followed by what's missing.
 
 ```markdown
@@ -312,7 +339,7 @@ and Tier are all settled, and the Conceptual architecture is agreed. Anything le
 - <assumption the user held after challenge>
 
 ## Review record
-**Verdict** — Proceed / Rework / Stop — <reason; note if the user overruled it>
+**Verdict** — Proceed / Rework / Stop / none (review incomplete) — <reason; note if the user overruled it>
 
 | Finding | Severity | Outcome |
 |---|---|---|
@@ -326,9 +353,10 @@ and Tier are all settled, and the Conceptual architecture is agreed. Anything le
 
 | Outcome of the interrogation | Hand off to |
 |---|---|
-| Verdict is Rework | `/concept-draft` — pass the open findings; it redrafts the affected sections, then comes back here |
+| Verdict is Rework and a redraft can fix it | `/concept-draft` — pass the open and Fixed findings; it redrafts the affected sections, then comes back here |
+| Verdict is Rework and evidence is missing, or Stop | Nothing yet. Name the test, or what would change the verdict |
 | Concept is for a new product or project, Status `Ready for /project-init` | `/project-init` — the brief saved as `docs/concept.md` is its concept doc; it needs no further interview, its Foundation facts become the Project Profile in the project's `CLAUDE.md`, and its Conceptual architecture seeds the TDD |
-| Concept is for a new product or project, Status `Not ready` | Don't hand off yet. Name what's missing and offer to keep interrogating; hand off only if the user chooses to proceed with the gaps marked `UNRESOLVED` |
+| Concept is for a new product or project, Status `Not ready` for any other reason | Don't hand off yet. Name what's missing and offer to keep interrogating; hand off only if the user chooses to proceed with the gaps marked `UNRESOLVED` |
 | Concept is sound and needs formal scoping in an existing project | `/prd-tdd-writer` — the brief is the seed input for the PRD |
 | Concept is a feature inside an existing project | `/feature-dev` — carry scope boundary and design intent into Phase 1 requirements |
 | Interrogation was started from `/graph-topology-planner` | Back to `/graph-topology-planner` — the brief is its scoped input for Step 1 |

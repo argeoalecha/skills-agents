@@ -57,7 +57,7 @@ Do not ask for project type, theme variant, or deploy target. Those are decided 
 
 Read the concept doc fully. Extract:
 - **What the project is**: a one-line description for `CLAUDE.md` and the commit message.
-- **Foundation facts**: engagement (internal or client), tier, AI features and their class (A1–A4), personal data, market, scale. A `/basis-interrogation` brief has these in its Foundation facts table. For any other doc, take only what it states explicitly and mark the rest `UNRESOLVED`.
+- **Foundation facts**: engagement (internal or client), tier, AI features and their class (A1–A4), personal data, market, scale. A `/basis-interrogation` brief has these in its Foundation facts table. For any other doc, take only what it states explicitly and mark the rest `UNRESOLVED`. In a `/concept-draft` draft, a fact tagged `[proposed]` or `[derived]`, or marked not yet confirmed, counts as `UNRESOLVED`.
 - Other explicit signals (must-have features, named tools). These are notes for `/prd-tdd-writer`, not decisions for `/project-init`.
 
 **Concept check.** A concept is concrete enough to spec when it states all three of these:
